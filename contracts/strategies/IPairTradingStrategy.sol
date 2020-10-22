@@ -17,11 +17,11 @@ pragma solidity ^0.7.1;
 interface IPairTradingStrategy {
     function validatePair(
         bytes32 poolId,
-        uint8 tokenIndexIn,
-        uint8 tokenIndexOut,
+        address tokenAddressIn,
+        address tokenAddressOut,
         uint256 tokenBalanceIn,
         uint256 tokenBalanceOut,
         uint256 tokenAmountIn,
         uint256 tokenAmountOut
-    ) external returns (bool);
+    ) external returns (bool, uint256);
 }
