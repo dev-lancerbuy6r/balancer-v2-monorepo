@@ -19,8 +19,8 @@ interface ITupleTradingStrategy {
         bytes32 poolId,
         address tokenAddressIn,
         address tokenAddressOut,
-        uint8 tokenIndexIn,
-        uint8 tokenIndexOut,
+        uint256 tokenIndexIn,
+        uint256 tokenIndexOut,
         uint256[] calldata balances,
         uint256 tokenAmountIn,
         uint256 tokenAmountOut
