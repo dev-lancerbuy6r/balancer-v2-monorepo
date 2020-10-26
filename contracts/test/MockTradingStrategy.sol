@@ -13,17 +13,14 @@
 // along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 pragma solidity 0.7.1;
+pragma experimental ABIEncoderV2;
 
 import "../strategies/IPairTradingStrategy.sol";
 import "../strategies/ITupleTradingStrategy.sol";
 
 contract MockTradingStrategy is IPairTradingStrategy, ITupleTradingStrategy {
     function validatePair(
-        bytes32,
-        address,
-        address,
-        uint256,
-        uint256,
+        ITradingStrategy.Swap calldata,
         uint256,
         uint256
     ) external override pure returns (bool, uint256) {
@@ -31,11 +28,7 @@ contract MockTradingStrategy is IPairTradingStrategy, ITupleTradingStrategy {
     }
 
     function validateTuple(
-        bytes32,
-        address,
-        address,
-        uint256,
-        uint256,
+        ITradingStrategy.Swap calldata,
         uint256[] calldata,
         uint256,
         uint256
