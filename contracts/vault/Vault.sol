@@ -15,12 +15,14 @@
 pragma solidity ^0.7.1;
 pragma experimental ABIEncoderV2;
 
-import "./Admin.sol";
+import "./interfaces/IAuthorizer.sol";
+
+import "./Authorization.sol";
 import "./FlashLoanProvider.sol";
 import "./Swaps.sol";
 
 // solhint-disable no-empty-blocks
 
-contract Vault is Admin, FlashLoanProvider, Swaps {
-    constructor(address _admin) Admin(_admin) {}
+contract Vault is Authorization, FlashLoanProvider, Swaps {
+    constructor(IAuthorizer authorizer) Authorization(authorizer) {}
 }
