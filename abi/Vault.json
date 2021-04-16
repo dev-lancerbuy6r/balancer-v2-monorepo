@@ -664,7 +664,7 @@
       },
       {
         "internalType": "uint256",
-        "name": "blockNumber",
+        "name": "lastChangeBlock",
         "type": "uint256"
       },
       {
@@ -698,7 +698,7 @@
       },
       {
         "internalType": "uint256",
-        "name": "maxBlockNumber",
+        "name": "lastChangeBlock",
         "type": "uint256"
       }
     ],
@@ -966,7 +966,7 @@
         "type": "int256[]"
       }
     ],
-    "stateMutability": "view",
+    "stateMutability": "nonpayable",
     "type": "function"
   },
   {
