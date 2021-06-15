@@ -18,12 +18,7 @@ pragma experimental ABIEncoderV2;
 import "@balancer-labs/v2-vault/contracts/interfaces/IVault.sol";
 
 import "../factories/BasePoolFactory.sol";
-
-contract MockFactoryCreatedPool {
-    function getPoolId() external view returns (bytes32) {
-        return bytes32(uint256(address(this)));
-    }
-}
+import "./MockFactoryCreatedPool.sol";
 
 contract MockPoolFactory is BasePoolFactory {
     constructor(IVault _vault) BasePoolFactory(_vault) {
