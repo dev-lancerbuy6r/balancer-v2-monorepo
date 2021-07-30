@@ -15,10 +15,12 @@
 pragma solidity ^0.7.0;
 pragma experimental ABIEncoderV2;
 
-contract MockRewardCallback {
+import "../interfaces/IRewardsCallback.sol";
+
+contract MockRewardCallback is IRewardsCallback {
     event CallbackReceived();
 
-    function testCallback() external {
+    function callback(bytes calldata) external override {
         emit CallbackReceived();
         return;
     }
