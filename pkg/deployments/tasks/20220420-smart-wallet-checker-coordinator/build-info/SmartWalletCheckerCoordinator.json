@@ -119,16 +119,8 @@
       },
       "outputSelection": {
         "*": {
-          "*": [
-            "abi",
-            "evm.bytecode",
-            "evm.deployedBytecode",
-            "evm.methodIdentifiers",
-            "metadata"
-          ],
-          "": [
-            "ast"
-          ]
+          "*": ["abi", "evm.bytecode", "evm.deployedBytecode", "evm.methodIdentifiers", "metadata"],
+          "": ["ast"]
         }
       }
     }
@@ -7045,9 +7037,7 @@
         "ast": {
           "absolutePath": "@balancer-labs/v2-liquidity-mining/contracts/SmartWalletChecker.sol",
           "exportedSymbols": {
-            "SmartWalletChecker": [
-              201
-            ]
+            "SmartWalletChecker": [201]
           },
           "id": 202,
           "license": "GPL-3.0-or-later",
@@ -7055,12 +7045,7 @@
           "nodes": [
             {
               "id": 1,
-              "literals": [
-                "solidity",
-                "^",
-                "0.7",
-                ".0"
-              ],
+              "literals": ["solidity", "^", "0.7", ".0"],
               "nodeType": "PragmaDirective",
               "src": "688:23:0"
             },
@@ -7144,20 +7129,11 @@
                   "src": "1045:14:0"
                 }
               ],
-              "contractDependencies": [
-                770,
-                978,
-                1436
-              ],
+              "contractDependencies": [770, 978, 1436],
               "contractKind": "contract",
               "fullyImplemented": true,
               "id": 201,
-              "linearizedBaseContracts": [
-                201,
-                978,
-                1436,
-                770
-              ],
+              "linearizedBaseContracts": [201, 978, 1436, 770],
               "name": "SmartWalletChecker",
               "nodeType": "ContractDefinition",
               "nodes": [
@@ -7376,9 +7352,7 @@
                         "src": "1590:14:0"
                       },
                       {
-                        "assignments": [
-                          49
-                        ],
+                        "assignments": [49],
                         "declarations": [
                           {
                             "constant": false,
@@ -7567,9 +7541,7 @@
                         },
                         "id": 70,
                         "initializationExpression": {
-                          "assignments": [
-                            54
-                          ],
+                          "assignments": [54],
                           "declarations": [
                             {
                               "constant": false,
@@ -8117,9 +8089,7 @@
                   "visibility": "public"
                 },
                 {
-                  "baseFunctions": [
-                    769
-                  ],
+                  "baseFunctions": [769],
                   "body": {
                     "id": 104,
                     "nodeType": "Block",
@@ -8785,10 +8755,7 @@
                             "id": 147,
                             "name": "require",
                             "nodeType": "Identifier",
-                            "overloadedDeclarations": [
-                              -18,
-                              -18
-                            ],
+                            "overloadedDeclarations": [-18, -18],
                             "referencedDeclaration": -18,
                             "src": "2648:7:0",
                             "typeDescriptions": {
@@ -9044,10 +9011,7 @@
                             "id": 165,
                             "name": "require",
                             "nodeType": "Identifier",
-                            "overloadedDeclarations": [
-                              -18,
-                              -18
-                            ],
+                            "overloadedDeclarations": [-18, -18],
                             "referencedDeclaration": -18,
                             "src": "2897:7:0",
                             "typeDescriptions": {
@@ -9182,9 +9146,7 @@
                   "visibility": "internal"
                 },
                 {
-                  "baseFunctions": [
-                    977
-                  ],
+                  "baseFunctions": [977],
                   "body": {
                     "id": 199,
                     "nodeType": "Block",
@@ -9479,9 +9441,7 @@
         "ast": {
           "absolutePath": "@balancer-labs/v2-liquidity-mining/contracts/interfaces/IAuthorizerAdaptor.sol",
           "exportedSymbols": {
-            "IAuthorizerAdaptor": [
-              230
-            ]
+            "IAuthorizerAdaptor": [230]
           },
           "id": 231,
           "license": "GPL-3.0-or-later",
@@ -9489,12 +9449,7 @@
           "nodes": [
             {
               "id": 203,
-              "literals": [
-                "solidity",
-                "^",
-                "0.7",
-                ".0"
-              ],
+              "literals": ["solidity", "^", "0.7", ".0"],
               "nodeType": "PragmaDirective",
               "src": "688:23:1"
             },
@@ -9540,16 +9495,11 @@
                   "src": "893:15:1"
                 }
               ],
-              "contractDependencies": [
-                1436
-              ],
+              "contractDependencies": [1436],
               "contractKind": "interface",
               "fullyImplemented": false,
               "id": 230,
-              "linearizedBaseContracts": [
-                230,
-                1436
-              ],
+              "linearizedBaseContracts": [230, 1436],
               "name": "IAuthorizerAdaptor",
               "nodeType": "ContractDefinition",
               "nodes": [
@@ -9799,9 +9749,7 @@
         "ast": {
           "absolutePath": "@balancer-labs/v2-liquidity-mining/contracts/interfaces/IBalancerMinter.sol",
           "exportedSymbols": {
-            "IBalancerMinter": [
-              377
-            ]
+            "IBalancerMinter": [377]
           },
           "id": 378,
           "license": "GPL-3.0-or-later",
@@ -9809,12 +9757,7 @@
           "nodes": [
             {
               "id": 232,
-              "literals": [
-                "solidity",
-                "^",
-                "0.7",
-                ".0"
-              ],
+              "literals": ["solidity", "^", "0.7", ".0"],
               "nodeType": "PragmaDirective",
               "src": "688:23:2"
             },
@@ -9847,9 +9790,7 @@
               "contractKind": "interface",
               "fullyImplemented": false,
               "id": 377,
-              "linearizedBaseContracts": [
-                377
-              ],
+              "linearizedBaseContracts": [377],
               "name": "IBalancerMinter",
               "nodeType": "ContractDefinition",
               "nodes": [
@@ -11440,9 +11381,7 @@
         "ast": {
           "absolutePath": "@balancer-labs/v2-liquidity-mining/contracts/interfaces/IBalancerToken.sol",
           "exportedSymbols": {
-            "IBalancerToken": [
-              454
-            ]
+            "IBalancerToken": [454]
           },
           "id": 455,
           "license": "GPL-3.0-or-later",
@@ -11450,12 +11389,7 @@
           "nodes": [
             {
               "id": 379,
-              "literals": [
-                "solidity",
-                "^",
-                "0.7",
-                ".0"
-              ],
+              "literals": ["solidity", "^", "0.7", ".0"],
               "nodeType": "PragmaDirective",
               "src": "688:23:3"
             },
@@ -11490,16 +11424,11 @@
                   "src": "819:6:3"
                 }
               ],
-              "contractDependencies": [
-                2019
-              ],
+              "contractDependencies": [2019],
               "contractKind": "interface",
               "fullyImplemented": false,
               "id": 454,
-              "linearizedBaseContracts": [
-                454,
-                2019
-              ],
+              "linearizedBaseContracts": [454, 2019],
               "name": "IBalancerToken",
               "nodeType": "ContractDefinition",
               "nodes": [
@@ -12315,9 +12244,7 @@
         "ast": {
           "absolutePath": "@balancer-labs/v2-liquidity-mining/contracts/interfaces/IBalancerTokenAdmin.sol",
           "exportedSymbols": {
-            "IBalancerTokenAdmin": [
-              514
-            ]
+            "IBalancerTokenAdmin": [514]
           },
           "id": 515,
           "license": "GPL-3.0-or-later",
@@ -12325,12 +12252,7 @@
           "nodes": [
             {
               "id": 456,
-              "literals": [
-                "solidity",
-                "^",
-                "0.7",
-                ".0"
-              ],
+              "literals": ["solidity", "^", "0.7", ".0"],
               "nodeType": "PragmaDirective",
               "src": "688:23:4"
             },
@@ -12387,16 +12309,11 @@
                   "src": "926:15:4"
                 }
               ],
-              "contractDependencies": [
-                1436
-              ],
+              "contractDependencies": [1436],
               "contractKind": "interface",
               "fullyImplemented": false,
               "id": 514,
-              "linearizedBaseContracts": [
-                514,
-                1436
-              ],
+              "linearizedBaseContracts": [514, 1436],
               "name": "IBalancerTokenAdmin",
               "nodeType": "ContractDefinition",
               "nodes": [
@@ -12957,9 +12874,7 @@
         "ast": {
           "absolutePath": "@balancer-labs/v2-liquidity-mining/contracts/interfaces/IGaugeAdder.sol",
           "exportedSymbols": {
-            "IGaugeAdder": [
-              605
-            ]
+            "IGaugeAdder": [605]
           },
           "id": 606,
           "license": "GPL-3.0-or-later",
@@ -12967,12 +12882,7 @@
           "nodes": [
             {
               "id": 516,
-              "literals": [
-                "solidity",
-                "^",
-                "0.7",
-                ".0"
-              ],
+              "literals": ["solidity", "^", "0.7", ".0"],
               "nodeType": "PragmaDirective",
               "src": "688:23:5"
             },
@@ -13062,16 +12972,11 @@
                   "src": "999:15:5"
                 }
               ],
-              "contractDependencies": [
-                1436
-              ],
+              "contractDependencies": [1436],
               "contractKind": "interface",
               "fullyImplemented": false,
               "id": 605,
-              "linearizedBaseContracts": [
-                605,
-                1436
-              ],
+              "linearizedBaseContracts": [605, 1436],
               "name": "IGaugeAdder",
               "nodeType": "ContractDefinition",
               "nodes": [
@@ -13927,9 +13832,7 @@
         "ast": {
           "absolutePath": "@balancer-labs/v2-liquidity-mining/contracts/interfaces/IGaugeController.sol",
           "exportedSymbols": {
-            "IGaugeController": [
-              673
-            ]
+            "IGaugeController": [673]
           },
           "id": 674,
           "license": "GPL-3.0-or-later",
@@ -13937,12 +13840,7 @@
           "nodes": [
             {
               "id": 607,
-              "literals": [
-                "solidity",
-                "^",
-                "0.7",
-                ".0"
-              ],
+              "literals": ["solidity", "^", "0.7", ".0"],
               "nodeType": "PragmaDirective",
               "src": "688:23:6"
             },
@@ -13986,9 +13884,7 @@
               "contractKind": "interface",
               "fullyImplemented": false,
               "id": 673,
-              "linearizedBaseContracts": [
-                673
-              ],
+              "linearizedBaseContracts": [673],
               "name": "IGaugeController",
               "nodeType": "ContractDefinition",
               "nodes": [
@@ -14700,9 +14596,7 @@
         "ast": {
           "absolutePath": "@balancer-labs/v2-liquidity-mining/contracts/interfaces/ILiquidityGauge.sol",
           "exportedSymbols": {
-            "ILiquidityGauge": [
-              701
-            ]
+            "ILiquidityGauge": [701]
           },
           "id": 702,
           "license": "GPL-3.0-or-later",
@@ -14710,12 +14604,7 @@
           "nodes": [
             {
               "id": 675,
-              "literals": [
-                "solidity",
-                "^",
-                "0.7",
-                ".0"
-              ],
+              "literals": ["solidity", "^", "0.7", ".0"],
               "nodeType": "PragmaDirective",
               "src": "688:23:7"
             },
@@ -14726,9 +14615,7 @@
               "contractKind": "interface",
               "fullyImplemented": false,
               "id": 701,
-              "linearizedBaseContracts": [
-                701
-              ],
+              "linearizedBaseContracts": [701],
               "name": "ILiquidityGauge",
               "nodeType": "ContractDefinition",
               "nodes": [
@@ -15012,9 +14899,7 @@
         "ast": {
           "absolutePath": "@balancer-labs/v2-liquidity-mining/contracts/interfaces/ILiquidityGaugeFactory.sol",
           "exportedSymbols": {
-            "ILiquidityGaugeFactory": [
-              721
-            ]
+            "ILiquidityGaugeFactory": [721]
           },
           "id": 722,
           "license": "GPL-3.0-or-later",
@@ -15022,21 +14907,13 @@
           "nodes": [
             {
               "id": 703,
-              "literals": [
-                "solidity",
-                "^",
-                "0.7",
-                ".0"
-              ],
+              "literals": ["solidity", "^", "0.7", ".0"],
               "nodeType": "PragmaDirective",
               "src": "688:23:8"
             },
             {
               "id": 704,
-              "literals": [
-                "experimental",
-                "ABIEncoderV2"
-              ],
+              "literals": ["experimental", "ABIEncoderV2"],
               "nodeType": "PragmaDirective",
               "src": "712:33:8"
             },
@@ -15058,9 +14935,7 @@
               "contractKind": "interface",
               "fullyImplemented": false,
               "id": 721,
-              "linearizedBaseContracts": [
-                721
-              ],
+              "linearizedBaseContracts": [721],
               "name": "ILiquidityGaugeFactory",
               "nodeType": "ContractDefinition",
               "nodes": [
@@ -15246,9 +15121,7 @@
         "ast": {
           "absolutePath": "@balancer-labs/v2-liquidity-mining/contracts/interfaces/ISingleRecipientGauge.sol",
           "exportedSymbols": {
-            "ISingleRecipientGauge": [
-              737
-            ]
+            "ISingleRecipientGauge": [737]
           },
           "id": 738,
           "license": "GPL-3.0-or-later",
@@ -15256,12 +15129,7 @@
           "nodes": [
             {
               "id": 723,
-              "literals": [
-                "solidity",
-                "^",
-                "0.7",
-                ".0"
-              ],
+              "literals": ["solidity", "^", "0.7", ".0"],
               "nodeType": "PragmaDirective",
               "src": "688:23:9"
             },
@@ -15296,18 +15164,11 @@
                   "src": "781:15:9"
                 }
               ],
-              "contractDependencies": [
-                701,
-                781
-              ],
+              "contractDependencies": [701, 781],
               "contractKind": "interface",
               "fullyImplemented": false,
               "id": 737,
-              "linearizedBaseContracts": [
-                737,
-                781,
-                701
-              ],
+              "linearizedBaseContracts": [737, 781, 701],
               "name": "ISingleRecipientGauge",
               "nodeType": "ContractDefinition",
               "nodes": [
@@ -15432,9 +15293,7 @@
         "ast": {
           "absolutePath": "@balancer-labs/v2-liquidity-mining/contracts/interfaces/ISingleRecipientGaugeFactory.sol",
           "exportedSymbols": {
-            "ISingleRecipientGaugeFactory": [
-              760
-            ]
+            "ISingleRecipientGaugeFactory": [760]
           },
           "id": 761,
           "license": "GPL-3.0-or-later",
@@ -15442,21 +15301,13 @@
           "nodes": [
             {
               "id": 739,
-              "literals": [
-                "solidity",
-                "^",
-                "0.7",
-                ".0"
-              ],
+              "literals": ["solidity", "^", "0.7", ".0"],
               "nodeType": "PragmaDirective",
               "src": "688:23:10"
             },
             {
               "id": 740,
-              "literals": [
-                "experimental",
-                "ABIEncoderV2"
-              ],
+              "literals": ["experimental", "ABIEncoderV2"],
               "nodeType": "PragmaDirective",
               "src": "712:33:10"
             },
@@ -15491,16 +15342,11 @@
                   "src": "829:22:10"
                 }
               ],
-              "contractDependencies": [
-                721
-              ],
+              "contractDependencies": [721],
               "contractKind": "interface",
               "fullyImplemented": false,
               "id": 760,
-              "linearizedBaseContracts": [
-                760,
-                721
-              ],
+              "linearizedBaseContracts": [760, 721],
               "name": "ISingleRecipientGaugeFactory",
               "nodeType": "ContractDefinition",
               "nodes": [
@@ -15693,9 +15539,7 @@
         "ast": {
           "absolutePath": "@balancer-labs/v2-liquidity-mining/contracts/interfaces/ISmartWalletChecker.sol",
           "exportedSymbols": {
-            "ISmartWalletChecker": [
-              770
-            ]
+            "ISmartWalletChecker": [770]
           },
           "id": 771,
           "license": "GPL-3.0-or-later",
@@ -15703,12 +15547,7 @@
           "nodes": [
             {
               "id": 762,
-              "literals": [
-                "solidity",
-                "^",
-                "0.7",
-                ".0"
-              ],
+              "literals": ["solidity", "^", "0.7", ".0"],
               "nodeType": "PragmaDirective",
               "src": "688:23:11"
             },
@@ -15719,9 +15558,7 @@
               "contractKind": "interface",
               "fullyImplemented": false,
               "id": 770,
-              "linearizedBaseContracts": [
-                770
-              ],
+              "linearizedBaseContracts": [770],
               "name": "ISmartWalletChecker",
               "nodeType": "ContractDefinition",
               "nodes": [
@@ -15819,9 +15656,7 @@
         "ast": {
           "absolutePath": "@balancer-labs/v2-liquidity-mining/contracts/interfaces/IStakelessGauge.sol",
           "exportedSymbols": {
-            "IStakelessGauge": [
-              781
-            ]
+            "IStakelessGauge": [781]
           },
           "id": 782,
           "license": "GPL-3.0-or-later",
@@ -15829,12 +15664,7 @@
           "nodes": [
             {
               "id": 772,
-              "literals": [
-                "solidity",
-                "^",
-                "0.7",
-                ".0"
-              ],
+              "literals": ["solidity", "^", "0.7", ".0"],
               "nodeType": "PragmaDirective",
               "src": "688:23:12"
             },
@@ -15869,16 +15699,11 @@
                   "src": "775:15:12"
                 }
               ],
-              "contractDependencies": [
-                701
-              ],
+              "contractDependencies": [701],
               "contractKind": "interface",
               "fullyImplemented": false,
               "id": 781,
-              "linearizedBaseContracts": [
-                781,
-                701
-              ],
+              "linearizedBaseContracts": [781, 701],
               "name": "IStakelessGauge",
               "nodeType": "ContractDefinition",
               "nodes": [
@@ -15948,9 +15773,7 @@
         "ast": {
           "absolutePath": "@balancer-labs/v2-liquidity-mining/contracts/interfaces/IStakingLiquidityGauge.sol",
           "exportedSymbols": {
-            "IStakingLiquidityGauge": [
-              831
-            ]
+            "IStakingLiquidityGauge": [831]
           },
           "id": 832,
           "license": "GPL-3.0-or-later",
@@ -15958,12 +15781,7 @@
           "nodes": [
             {
               "id": 783,
-              "literals": [
-                "solidity",
-                "^",
-                "0.7",
-                ".0"
-              ],
+              "literals": ["solidity", "^", "0.7", ".0"],
               "nodeType": "PragmaDirective",
               "src": "688:23:13"
             },
@@ -16025,18 +15843,11 @@
                   "src": "1055:6:13"
                 }
               ],
-              "contractDependencies": [
-                701,
-                2019
-              ],
+              "contractDependencies": [701, 2019],
               "contractKind": "interface",
               "fullyImplemented": false,
               "id": 831,
-              "linearizedBaseContracts": [
-                831,
-                2019,
-                701
-              ],
+              "linearizedBaseContracts": [831, 2019, 701],
               "name": "IStakingLiquidityGauge",
               "nodeType": "ContractDefinition",
               "nodes": [
@@ -16510,9 +16321,7 @@
         "ast": {
           "absolutePath": "@balancer-labs/v2-liquidity-mining/contracts/interfaces/IVotingEscrow.sol",
           "exportedSymbols": {
-            "IVotingEscrow": [
-              901
-            ]
+            "IVotingEscrow": [901]
           },
           "id": 902,
           "license": "GPL-3.0-or-later",
@@ -16520,21 +16329,13 @@
           "nodes": [
             {
               "id": 833,
-              "literals": [
-                "solidity",
-                "^",
-                "0.7",
-                ".0"
-              ],
+              "literals": ["solidity", "^", "0.7", ".0"],
               "nodeType": "PragmaDirective",
               "src": "688:23:14"
             },
             {
               "id": 834,
-              "literals": [
-                "experimental",
-                "ABIEncoderV2"
-              ],
+              "literals": ["experimental", "ABIEncoderV2"],
               "nodeType": "PragmaDirective",
               "src": "712:33:14"
             },
@@ -16556,9 +16357,7 @@
               "contractKind": "interface",
               "fullyImplemented": false,
               "id": 901,
-              "linearizedBaseContracts": [
-                901
-              ],
+              "linearizedBaseContracts": [901],
               "name": "IVotingEscrow",
               "nodeType": "ContractDefinition",
               "nodes": [
@@ -17307,9 +17106,7 @@
         "ast": {
           "absolutePath": "@balancer-labs/v2-solidity-utils/contracts/helpers/Authentication.sol",
           "exportedSymbols": {
-            "Authentication": [
-              978
-            ]
+            "Authentication": [978]
           },
           "id": 979,
           "license": "GPL-3.0-or-later",
@@ -17317,12 +17114,7 @@
           "nodes": [
             {
               "id": 903,
-              "literals": [
-                "solidity",
-                "^",
-                "0.7",
-                ".0"
-              ],
+              "literals": ["solidity", "^", "0.7", ".0"],
               "nodeType": "PragmaDirective",
               "src": "688:23:15"
             },
@@ -17368,9 +17160,7 @@
                   "src": "1207:15:15"
                 }
               ],
-              "contractDependencies": [
-                1436
-              ],
+              "contractDependencies": [1436],
               "contractKind": "contract",
               "documentation": {
                 "id": 906,
@@ -17380,10 +17170,7 @@
               },
               "fullyImplemented": false,
               "id": 978,
-              "linearizedBaseContracts": [
-                978,
-                1436
-              ],
+              "linearizedBaseContracts": [978, 1436],
               "name": "Authentication",
               "nodeType": "ContractDefinition",
               "nodes": [
@@ -17595,9 +17382,7 @@
                     "src": "2345:136:15",
                     "statements": [
                       {
-                        "assignments": [
-                          934
-                        ],
+                        "assignments": [934],
                         "declarations": [
                           {
                             "constant": false,
@@ -17875,9 +17660,7 @@
                   "visibility": "internal"
                 },
                 {
-                  "baseFunctions": [
-                    1435
-                  ],
+                  "baseFunctions": [1435],
                   "body": {
                     "id": 967,
                     "nodeType": "Block",
@@ -18209,15 +17992,9 @@
         "ast": {
           "absolutePath": "@balancer-labs/v2-solidity-utils/contracts/helpers/BalancerErrors.sol",
           "exportedSymbols": {
-            "Errors": [
-              1425
-            ],
-            "_require": [
-              996
-            ],
-            "_revert": [
-              1004
-            ]
+            "Errors": [1425],
+            "_require": [996],
+            "_revert": [1004]
           },
           "id": 1426,
           "license": "GPL-3.0-or-later",
@@ -18225,12 +18002,7 @@
           "nodes": [
             {
               "id": 980,
-              "literals": [
-                "solidity",
-                "^",
-                "0.7",
-                ".0"
-              ],
+              "literals": ["solidity", "^", "0.7", ".0"],
               "nodeType": "PragmaDirective",
               "src": "688:23:16"
             },
@@ -19036,9 +18808,7 @@
               "contractKind": "library",
               "fullyImplemented": true,
               "id": 1425,
-              "linearizedBaseContracts": [
-                1425
-              ],
+              "linearizedBaseContracts": [1425],
               "name": "Errors",
               "nodeType": "ContractDefinition",
               "nodes": [
@@ -24935,9 +24705,7 @@
         "ast": {
           "absolutePath": "@balancer-labs/v2-solidity-utils/contracts/helpers/IAuthentication.sol",
           "exportedSymbols": {
-            "IAuthentication": [
-              1436
-            ]
+            "IAuthentication": [1436]
           },
           "id": 1437,
           "license": "GPL-3.0-or-later",
@@ -24945,12 +24713,7 @@
           "nodes": [
             {
               "id": 1427,
-              "literals": [
-                "solidity",
-                "^",
-                "0.7",
-                ".0"
-              ],
+              "literals": ["solidity", "^", "0.7", ".0"],
               "nodeType": "PragmaDirective",
               "src": "688:23:17"
             },
@@ -24961,9 +24724,7 @@
               "contractKind": "interface",
               "fullyImplemented": false,
               "id": 1436,
-              "linearizedBaseContracts": [
-                1436
-              ],
+              "linearizedBaseContracts": [1436],
               "name": "IAuthentication",
               "nodeType": "ContractDefinition",
               "nodes": [
@@ -25066,9 +24827,7 @@
         "ast": {
           "absolutePath": "@balancer-labs/v2-solidity-utils/contracts/helpers/ISignaturesValidator.sol",
           "exportedSymbols": {
-            "ISignaturesValidator": [
-              1454
-            ]
+            "ISignaturesValidator": [1454]
           },
           "id": 1455,
           "license": "GPL-3.0-or-later",
@@ -25076,12 +24835,7 @@
           "nodes": [
             {
               "id": 1438,
-              "literals": [
-                "solidity",
-                "^",
-                "0.7",
-                ".0"
-              ],
+              "literals": ["solidity", "^", "0.7", ".0"],
               "nodeType": "PragmaDirective",
               "src": "688:23:18"
             },
@@ -25098,9 +24852,7 @@
               },
               "fullyImplemented": false,
               "id": 1454,
-              "linearizedBaseContracts": [
-                1454
-              ],
+              "linearizedBaseContracts": [1454],
               "name": "ISignaturesValidator",
               "nodeType": "ContractDefinition",
               "nodes": [
@@ -25263,9 +25015,7 @@
         "ast": {
           "absolutePath": "@balancer-labs/v2-solidity-utils/contracts/helpers/ITemporarilyPausable.sol",
           "exportedSymbols": {
-            "ITemporarilyPausable": [
-              1473
-            ]
+            "ITemporarilyPausable": [1473]
           },
           "id": 1474,
           "license": "GPL-3.0-or-later",
@@ -25273,12 +25023,7 @@
           "nodes": [
             {
               "id": 1456,
-              "literals": [
-                "solidity",
-                "^",
-                "0.7",
-                ".0"
-              ],
+              "literals": ["solidity", "^", "0.7", ".0"],
               "nodeType": "PragmaDirective",
               "src": "688:23:19"
             },
@@ -25295,9 +25040,7 @@
               },
               "fullyImplemented": false,
               "id": 1473,
-              "linearizedBaseContracts": [
-                1473
-              ],
+              "linearizedBaseContracts": [1473],
               "name": "ITemporarilyPausable",
               "nodeType": "ContractDefinition",
               "nodes": [
@@ -25472,9 +25215,7 @@
         "ast": {
           "absolutePath": "@balancer-labs/v2-solidity-utils/contracts/misc/IWETH.sol",
           "exportedSymbols": {
-            "IWETH": [
-              1488
-            ]
+            "IWETH": [1488]
           },
           "id": 1489,
           "license": "GPL-3.0-or-later",
@@ -25482,12 +25223,7 @@
           "nodes": [
             {
               "id": 1475,
-              "literals": [
-                "solidity",
-                "^",
-                "0.7",
-                ".0"
-              ],
+              "literals": ["solidity", "^", "0.7", ".0"],
               "nodeType": "PragmaDirective",
               "src": "688:23:20"
             },
@@ -25522,9 +25258,7 @@
                   "src": "921:6:20"
                 }
               ],
-              "contractDependencies": [
-                2019
-              ],
+              "contractDependencies": [2019],
               "contractKind": "interface",
               "documentation": {
                 "id": 1477,
@@ -25534,10 +25268,7 @@
               },
               "fullyImplemented": false,
               "id": 1488,
-              "linearizedBaseContracts": [
-                1488,
-                2019
-              ],
+              "linearizedBaseContracts": [1488, 2019],
               "name": "IWETH",
               "nodeType": "ContractDefinition",
               "nodes": [
@@ -25633,9 +25364,7 @@
         "ast": {
           "absolutePath": "@balancer-labs/v2-solidity-utils/contracts/openzeppelin/EnumerableSet.sol",
           "exportedSymbols": {
-            "EnumerableSet": [
-              1941
-            ]
+            "EnumerableSet": [1941]
           },
           "id": 1942,
           "license": "MIT",
@@ -25643,12 +25372,7 @@
           "nodes": [
             {
               "id": 1490,
-              "literals": [
-                "solidity",
-                "^",
-                "0.7",
-                ".0"
-              ],
+              "literals": ["solidity", "^", "0.7", ".0"],
               "nodeType": "PragmaDirective",
               "src": "407:23:21"
             },
@@ -25676,9 +25400,7 @@
               },
               "fullyImplemented": true,
               "id": 1941,
-              "linearizedBaseContracts": [
-                1941
-              ],
+              "linearizedBaseContracts": [1941],
               "name": "EnumerableSet",
               "nodeType": "ContractDefinition",
               "nodes": [
@@ -25832,10 +25554,7 @@
                               "id": 1510,
                               "name": "contains",
                               "nodeType": "Identifier",
-                              "overloadedDeclarations": [
-                                1644,
-                                1868
-                              ],
+                              "overloadedDeclarations": [1644, 1868],
                               "referencedDeclaration": 1644,
                               "src": "1907:8:21",
                               "typeDescriptions": {
@@ -26240,9 +25959,7 @@
                     "src": "2473:1388:21",
                     "statements": [
                       {
-                        "assignments": [
-                          1552
-                        ],
+                        "assignments": [1552],
                         "declarations": [
                           {
                             "constant": false,
@@ -26412,9 +26129,7 @@
                           "src": "2655:1157:21",
                           "statements": [
                             {
-                              "assignments": [
-                                1562
-                              ],
+                              "assignments": [1562],
                               "declarations": [
                                 {
                                   "constant": false,
@@ -26494,9 +26209,7 @@
                               "src": "3007:38:21"
                             },
                             {
-                              "assignments": [
-                                1568
-                              ],
+                              "assignments": [1568],
                               "declarations": [
                                 {
                                   "constant": false,
@@ -26656,9 +26369,7 @@
                                 "src": "3229:357:21",
                                 "statements": [
                                   {
-                                    "assignments": [
-                                      1579
-                                    ],
+                                    "assignments": [1579],
                                     "declarations": [
                                       {
                                         "constant": false,
@@ -27765,10 +27476,7 @@
                             "id": 1677,
                             "name": "unchecked_at",
                             "nodeType": "Identifier",
-                            "overloadedDeclarations": [
-                              1699,
-                              1923
-                            ],
+                            "overloadedDeclarations": [1699, 1923],
                             "referencedDeclaration": 1699,
                             "src": "4781:12:21",
                             "typeDescriptions": {
@@ -28443,10 +28151,7 @@
                               "id": 1734,
                               "name": "contains",
                               "nodeType": "Identifier",
-                              "overloadedDeclarations": [
-                                1644,
-                                1868
-                              ],
+                              "overloadedDeclarations": [1644, 1868],
                               "referencedDeclaration": 1868,
                               "src": "5926:8:21",
                               "typeDescriptions": {
@@ -28850,9 +28555,7 @@
                     "src": "6485:1388:21",
                     "statements": [
                       {
-                        "assignments": [
-                          1776
-                        ],
+                        "assignments": [1776],
                         "declarations": [
                           {
                             "constant": false,
@@ -29022,9 +28725,7 @@
                           "src": "6667:1157:21",
                           "statements": [
                             {
-                              "assignments": [
-                                1786
-                              ],
+                              "assignments": [1786],
                               "declarations": [
                                 {
                                   "constant": false,
@@ -29104,9 +28805,7 @@
                               "src": "7019:38:21"
                             },
                             {
-                              "assignments": [
-                                1792
-                              ],
+                              "assignments": [1792],
                               "declarations": [
                                 {
                                   "constant": false,
@@ -29266,9 +28965,7 @@
                                 "src": "7241:357:21",
                                 "statements": [
                                   {
-                                    "assignments": [
-                                      1803
-                                    ],
+                                    "assignments": [1803],
                                     "declarations": [
                                       {
                                         "constant": false,
@@ -30372,10 +30069,7 @@
                             "id": 1901,
                             "name": "unchecked_at",
                             "nodeType": "Identifier",
-                            "overloadedDeclarations": [
-                              1699,
-                              1923
-                            ],
+                            "overloadedDeclarations": [1699, 1923],
                             "referencedDeclaration": 1923,
                             "src": "8793:12:21",
                             "typeDescriptions": {
@@ -30911,9 +30605,7 @@
         "ast": {
           "absolutePath": "@balancer-labs/v2-solidity-utils/contracts/openzeppelin/IERC20.sol",
           "exportedSymbols": {
-            "IERC20": [
-              2019
-            ]
+            "IERC20": [2019]
           },
           "id": 2020,
           "license": "MIT",
@@ -30921,12 +30613,7 @@
           "nodes": [
             {
               "id": 1943,
-              "literals": [
-                "solidity",
-                "^",
-                "0.7",
-                ".0"
-              ],
+              "literals": ["solidity", "^", "0.7", ".0"],
               "nodeType": "PragmaDirective",
               "src": "33:23:22"
             },
@@ -30943,9 +30630,7 @@
               },
               "fullyImplemented": false,
               "id": 2019,
-              "linearizedBaseContracts": [
-                2019
-              ],
+              "linearizedBaseContracts": [2019],
               "name": "IERC20",
               "nodeType": "ContractDefinition",
               "nodes": [
@@ -31794,9 +31479,7 @@
         "ast": {
           "absolutePath": "@balancer-labs/v2-solidity-utils/contracts/openzeppelin/ReentrancyGuard.sol",
           "exportedSymbols": {
-            "ReentrancyGuard": [
-              2075
-            ]
+            "ReentrancyGuard": [2075]
           },
           "id": 2076,
           "license": "MIT",
@@ -31804,12 +31487,7 @@
           "nodes": [
             {
               "id": 2021,
-              "literals": [
-                "solidity",
-                "^",
-                "0.7",
-                ".0"
-              ],
+              "literals": ["solidity", "^", "0.7", ".0"],
               "nodeType": "PragmaDirective",
               "src": "374:23:23"
             },
@@ -31837,9 +31515,7 @@
               },
               "fullyImplemented": true,
               "id": 2075,
-              "linearizedBaseContracts": [
-                2075
-              ],
+              "linearizedBaseContracts": [2075],
               "name": "ReentrancyGuard",
               "nodeType": "ContractDefinition",
               "nodes": [
@@ -32407,9 +32083,7 @@
         "ast": {
           "absolutePath": "@balancer-labs/v2-standalone-utils/contracts/interfaces/IBALTokenHolder.sol",
           "exportedSymbols": {
-            "IBALTokenHolder": [
-              2103
-            ]
+            "IBALTokenHolder": [2103]
           },
           "id": 2104,
           "license": "GPL-3.0-or-later",
@@ -32417,12 +32091,7 @@
           "nodes": [
             {
               "id": 2077,
-              "literals": [
-                "solidity",
-                "^",
-                "0.7",
-                ".0"
-              ],
+              "literals": ["solidity", "^", "0.7", ".0"],
               "nodeType": "PragmaDirective",
               "src": "688:23:24"
             },
@@ -32468,16 +32137,11 @@
                   "src": "901:15:24"
                 }
               ],
-              "contractDependencies": [
-                1436
-              ],
+              "contractDependencies": [1436],
               "contractKind": "interface",
               "fullyImplemented": false,
               "id": 2103,
-              "linearizedBaseContracts": [
-                2103,
-                1436
-              ],
+              "linearizedBaseContracts": [2103, 1436],
               "name": "IBALTokenHolder",
               "nodeType": "ContractDefinition",
               "nodes": [
@@ -32734,9 +32398,7 @@
         "ast": {
           "absolutePath": "@balancer-labs/v2-standalone-utils/contracts/interfaces/IBALTokenHolderFactory.sol",
           "exportedSymbols": {
-            "IBALTokenHolderFactory": [
-              2133
-            ]
+            "IBALTokenHolderFactory": [2133]
           },
           "id": 2134,
           "license": "GPL-3.0-or-later",
@@ -32744,12 +32406,7 @@
           "nodes": [
             {
               "id": 2105,
-              "literals": [
-                "solidity",
-                "^",
-                "0.7",
-                ".0"
-              ],
+              "literals": ["solidity", "^", "0.7", ".0"],
               "nodeType": "PragmaDirective",
               "src": "688:23:25"
             },
@@ -32793,9 +32450,7 @@
               "contractKind": "interface",
               "fullyImplemented": false,
               "id": 2133,
-              "linearizedBaseContracts": [
-                2133
-              ],
+              "linearizedBaseContracts": [2133],
               "name": "IBALTokenHolderFactory",
               "nodeType": "ContractDefinition",
               "nodes": [
@@ -33082,9 +32737,7 @@
         "ast": {
           "absolutePath": "@balancer-labs/v2-vault/contracts/interfaces/IAsset.sol",
           "exportedSymbols": {
-            "IAsset": [
-              2137
-            ]
+            "IAsset": [2137]
           },
           "id": 2138,
           "license": "GPL-3.0-or-later",
@@ -33092,12 +32745,7 @@
           "nodes": [
             {
               "id": 2135,
-              "literals": [
-                "solidity",
-                "^",
-                "0.7",
-                ".0"
-              ],
+              "literals": ["solidity", "^", "0.7", ".0"],
               "nodeType": "PragmaDirective",
               "src": "688:23:26"
             },
@@ -33114,9 +32762,7 @@
               },
               "fullyImplemented": true,
               "id": 2137,
-              "linearizedBaseContracts": [
-                2137
-              ],
+              "linearizedBaseContracts": [2137],
               "name": "IAsset",
               "nodeType": "ContractDefinition",
               "nodes": [],
@@ -33132,9 +32778,7 @@
         "ast": {
           "absolutePath": "@balancer-labs/v2-vault/contracts/interfaces/IAuthorizer.sol",
           "exportedSymbols": {
-            "IAuthorizer": [
-              2152
-            ]
+            "IAuthorizer": [2152]
           },
           "id": 2153,
           "license": "GPL-3.0-or-later",
@@ -33142,12 +32786,7 @@
           "nodes": [
             {
               "id": 2139,
-              "literals": [
-                "solidity",
-                "^",
-                "0.7",
-                ".0"
-              ],
+              "literals": ["solidity", "^", "0.7", ".0"],
               "nodeType": "PragmaDirective",
               "src": "688:23:27"
             },
@@ -33158,9 +32797,7 @@
               "contractKind": "interface",
               "fullyImplemented": false,
               "id": 2152,
-              "linearizedBaseContracts": [
-                2152
-              ],
+              "linearizedBaseContracts": [2152],
               "name": "IAuthorizer",
               "nodeType": "ContractDefinition",
               "nodes": [
@@ -33317,9 +32954,7 @@
         "ast": {
           "absolutePath": "@balancer-labs/v2-vault/contracts/interfaces/IFlashLoanRecipient.sol",
           "exportedSymbols": {
-            "IFlashLoanRecipient": [
-              2171
-            ]
+            "IFlashLoanRecipient": [2171]
           },
           "id": 2172,
           "license": "GPL-3.0-or-later",
@@ -33327,12 +32962,7 @@
           "nodes": [
             {
               "id": 2154,
-              "literals": [
-                "solidity",
-                "^",
-                "0.7",
-                ".0"
-              ],
+              "literals": ["solidity", "^", "0.7", ".0"],
               "nodeType": "PragmaDirective",
               "src": "688:23:28"
             },
@@ -33354,9 +32984,7 @@
               "contractKind": "interface",
               "fullyImplemented": false,
               "id": 2171,
-              "linearizedBaseContracts": [
-                2171
-              ],
+              "linearizedBaseContracts": [2171],
               "name": "IFlashLoanRecipient",
               "nodeType": "ContractDefinition",
               "nodes": [
@@ -33538,9 +33166,7 @@
         "ast": {
           "absolutePath": "@balancer-labs/v2-vault/contracts/interfaces/IProtocolFeesCollector.sol",
           "exportedSymbols": {
-            "IProtocolFeesCollector": [
-              2236
-            ]
+            "IProtocolFeesCollector": [2236]
           },
           "id": 2237,
           "license": "GPL-3.0-or-later",
@@ -33548,21 +33174,13 @@
           "nodes": [
             {
               "id": 2173,
-              "literals": [
-                "solidity",
-                "^",
-                "0.7",
-                ".0"
-              ],
+              "literals": ["solidity", "^", "0.7", ".0"],
               "nodeType": "PragmaDirective",
               "src": "688:23:29"
             },
             {
               "id": 2174,
-              "literals": [
-                "experimental",
-                "ABIEncoderV2"
-              ],
+              "literals": ["experimental", "ABIEncoderV2"],
               "nodeType": "PragmaDirective",
               "src": "712:33:29"
             },
@@ -33606,9 +33224,7 @@
               "contractKind": "interface",
               "fullyImplemented": false,
               "id": 2236,
-              "linearizedBaseContracts": [
-                2236
-              ],
+              "linearizedBaseContracts": [2236],
               "name": "IProtocolFeesCollector",
               "nodeType": "ContractDefinition",
               "nodes": [
@@ -34251,9 +33867,7 @@
         "ast": {
           "absolutePath": "@balancer-labs/v2-vault/contracts/interfaces/IVault.sol",
           "exportedSymbols": {
-            "IVault": [
-              2701
-            ]
+            "IVault": [2701]
           },
           "id": 2702,
           "license": "GPL-3.0-or-later",
@@ -34261,10 +33875,7 @@
           "nodes": [
             {
               "id": 2238,
-              "literals": [
-                "experimental",
-                "ABIEncoderV2"
-              ],
+              "literals": ["experimental", "ABIEncoderV2"],
               "nodeType": "PragmaDirective",
               "src": "688:33:30"
             },
@@ -34369,12 +33980,7 @@
             },
             {
               "id": 2248,
-              "literals": [
-                "solidity",
-                "^",
-                "0.7",
-                ".0"
-              ],
+              "literals": ["solidity", "^", "0.7", ".0"],
               "nodeType": "PragmaDirective",
               "src": "1249:23:30"
             },
@@ -34430,11 +34036,7 @@
                   "src": "1510:15:30"
                 }
               ],
-              "contractDependencies": [
-                1436,
-                1454,
-                1473
-              ],
+              "contractDependencies": [1436, 1454, 1473],
               "contractKind": "interface",
               "documentation": {
                 "id": 2249,
@@ -34444,12 +34046,7 @@
               },
               "fullyImplemented": false,
               "id": 2701,
-              "linearizedBaseContracts": [
-                2701,
-                1436,
-                1473,
-                1454
-              ],
+              "linearizedBaseContracts": [2701, 1436, 1473, 1454],
               "name": "IVault",
               "nodeType": "ContractDefinition",
               "nodes": [
@@ -39500,12 +39097,8 @@
         "ast": {
           "absolutePath": "contracts/20220322-veBAL-activation/veBALDeploymentCoordinator.sol",
           "exportedSymbols": {
-            "ICurrentAuthorizer": [
-              2735
-            ],
-            "veBALDeploymentCoordinator": [
-              3697
-            ]
+            "ICurrentAuthorizer": [2735],
+            "veBALDeploymentCoordinator": [3697]
           },
           "id": 3698,
           "license": "GPL-3.0-or-later",
@@ -39513,12 +39106,7 @@
           "nodes": [
             {
               "id": 2703,
-              "literals": [
-                "solidity",
-                "^",
-                "0.7",
-                ".0"
-              ],
+              "literals": ["solidity", "^", "0.7", ".0"],
               "nodeType": "PragmaDirective",
               "src": "688:23:31"
             },
@@ -39641,9 +39229,7 @@
                   "src": "1794:11:31"
                 }
               ],
-              "contractDependencies": [
-                2152
-              ],
+              "contractDependencies": [2152],
               "contractKind": "interface",
               "documentation": {
                 "id": 2713,
@@ -39653,10 +39239,7 @@
               },
               "fullyImplemented": false,
               "id": 2735,
-              "linearizedBaseContracts": [
-                2735,
-                2152
-              ],
+              "linearizedBaseContracts": [2735, 2152],
               "name": "ICurrentAuthorizer",
               "nodeType": "ContractDefinition",
               "nodes": [
@@ -39897,16 +39480,11 @@
                   "src": "2260:15:31"
                 }
               ],
-              "contractDependencies": [
-                2075
-              ],
+              "contractDependencies": [2075],
               "contractKind": "contract",
               "fullyImplemented": true,
               "id": 3697,
-              "linearizedBaseContracts": [
-                3697,
-                2075
-              ],
+              "linearizedBaseContracts": [3697, 2075],
               "name": "veBALDeploymentCoordinator",
               "nodeType": "ContractDefinition",
               "nodes": [
@@ -40828,9 +40406,7 @@
                         "src": "4452:49:31"
                       },
                       {
-                        "assignments": [
-                          2826
-                        ],
+                        "assignments": [2826],
                         "declarations": [
                           {
                             "constant": false,
@@ -42755,10 +42331,7 @@
                             "id": 2976,
                             "name": "require",
                             "nodeType": "Identifier",
-                            "overloadedDeclarations": [
-                              -18,
-                              -18
-                            ],
+                            "overloadedDeclarations": [-18, -18],
                             "referencedDeclaration": -18,
                             "src": "6639:7:31",
                             "typeDescriptions": {
@@ -42875,10 +42448,7 @@
                             "id": 2984,
                             "name": "require",
                             "nodeType": "Identifier",
-                            "overloadedDeclarations": [
-                              -18,
-                              -18
-                            ],
+                            "overloadedDeclarations": [-18, -18],
                             "referencedDeclaration": -18,
                             "src": "6729:7:31",
                             "typeDescriptions": {
@@ -42906,9 +42476,7 @@
                         "src": "6729:91:31"
                       },
                       {
-                        "assignments": [
-                          2993
-                        ],
+                        "assignments": [2993],
                         "declarations": [
                           {
                             "constant": false,
@@ -43162,10 +42730,7 @@
                             "id": 2997,
                             "name": "require",
                             "nodeType": "Identifier",
-                            "overloadedDeclarations": [
-                              -18,
-                              -18
-                            ],
+                            "overloadedDeclarations": [-18, -18],
                             "referencedDeclaration": -18,
                             "src": "6987:7:31",
                             "typeDescriptions": {
@@ -43461,10 +43026,7 @@
                             "id": 3011,
                             "name": "require",
                             "nodeType": "Identifier",
-                            "overloadedDeclarations": [
-                              -18,
-                              -18
-                            ],
+                            "overloadedDeclarations": [-18, -18],
                             "referencedDeclaration": -18,
                             "src": "7097:7:31",
                             "typeDescriptions": {
@@ -43492,9 +43054,7 @@
                         "src": "7097:93:31"
                       },
                       {
-                        "assignments": [
-                          3031
-                        ],
+                        "assignments": [3031],
                         "declarations": [
                           {
                             "constant": false,
@@ -43700,10 +43260,7 @@
                             "id": 3035,
                             "name": "require",
                             "nodeType": "Identifier",
-                            "overloadedDeclarations": [
-                              -18,
-                              -18
-                            ],
+                            "overloadedDeclarations": [-18, -18],
                             "referencedDeclaration": -18,
                             "src": "7353:7:31",
                             "typeDescriptions": {
@@ -43839,10 +43396,7 @@
                             "id": 3046,
                             "name": "require",
                             "nodeType": "Identifier",
-                            "overloadedDeclarations": [
-                              -18,
-                              -18
-                            ],
+                            "overloadedDeclarations": [-18, -18],
                             "referencedDeclaration": -18,
                             "src": "7514:7:31",
                             "typeDescriptions": {
@@ -43982,10 +43536,7 @@
                             "id": 3055,
                             "name": "require",
                             "nodeType": "Identifier",
-                            "overloadedDeclarations": [
-                              -18,
-                              -18
-                            ],
+                            "overloadedDeclarations": [-18, -18],
                             "referencedDeclaration": -18,
                             "src": "7654:7:31",
                             "typeDescriptions": {
@@ -47033,10 +46584,7 @@
                             "id": 3280,
                             "name": "require",
                             "nodeType": "Identifier",
-                            "overloadedDeclarations": [
-                              -18,
-                              -18
-                            ],
+                            "overloadedDeclarations": [-18, -18],
                             "referencedDeclaration": -18,
                             "src": "12829:7:31",
                             "typeDescriptions": {
@@ -47064,9 +46612,7 @@
                         "src": "12829:98:31"
                       },
                       {
-                        "assignments": [
-                          3289
-                        ],
+                        "assignments": [3289],
                         "declarations": [
                           {
                             "constant": false,
@@ -47131,9 +46677,7 @@
                         "src": "12938:47:31"
                       },
                       {
-                        "assignments": [
-                          3296
-                        ],
+                        "assignments": [3296],
                         "declarations": [
                           {
                             "constant": false,
@@ -48470,9 +48014,7 @@
                             "src": "15605:99:31"
                           },
                           {
-                            "assignments": [
-                              3387
-                            ],
+                            "assignments": [3387],
                             "declarations": [
                               {
                                 "constant": false,
@@ -48538,9 +48080,7 @@
                               "src": "15816:205:31",
                               "statements": [
                                 {
-                                  "assignments": [
-                                    3402
-                                  ],
+                                  "assignments": [3402],
                                   "declarations": [
                                     {
                                       "constant": false,
@@ -48892,9 +48432,7 @@
                             },
                             "id": 3424,
                             "initializationExpression": {
-                              "assignments": [
-                                3392
-                              ],
+                              "assignments": [3392],
                               "declarations": [
                                 {
                                   "constant": false,
@@ -49443,10 +48981,7 @@
                             "id": 3457,
                             "name": "require",
                             "nodeType": "Identifier",
-                            "overloadedDeclarations": [
-                              -18,
-                              -18
-                            ],
+                            "overloadedDeclarations": [-18, -18],
                             "referencedDeclaration": -18,
                             "src": "16383:7:31",
                             "typeDescriptions": {
@@ -49609,10 +49144,7 @@
                             "id": 3465,
                             "name": "require",
                             "nodeType": "Identifier",
-                            "overloadedDeclarations": [
-                              -18,
-                              -18
-                            ],
+                            "overloadedDeclarations": [-18, -18],
                             "referencedDeclaration": -18,
                             "src": "16491:7:31",
                             "typeDescriptions": {
@@ -49640,9 +49172,7 @@
                         "src": "16491:151:31"
                       },
                       {
-                        "assignments": [
-                          3477
-                        ],
+                        "assignments": [3477],
                         "declarations": [
                           {
                             "constant": false,
@@ -49707,9 +49237,7 @@
                         "src": "16940:61:31"
                       },
                       {
-                        "assignments": [
-                          3482
-                        ],
+                        "assignments": [3482],
                         "declarations": [
                           {
                             "constant": false,
@@ -52057,9 +51585,7 @@
                     "src": "19256:323:31",
                     "statements": [
                       {
-                        "assignments": [
-                          3660
-                        ],
+                        "assignments": [3660],
                         "declarations": [
                           {
                             "constant": false,
@@ -52157,9 +51683,7 @@
                         "src": "19266:60:31"
                       },
                       {
-                        "assignments": [
-                          3667
-                        ],
+                        "assignments": [3667],
                         "declarations": [
                           {
                             "constant": false,
@@ -52707,12 +52231,8 @@
         "ast": {
           "absolutePath": "contracts/20220415-veBAL-L2/veBALL2GaugeSetupCoordinator.sol",
           "exportedSymbols": {
-            "ICurrentAuthorizer": [
-              3733
-            ],
-            "veBALL2GaugeSetupCoordinator": [
-              4502
-            ]
+            "ICurrentAuthorizer": [3733],
+            "veBALL2GaugeSetupCoordinator": [4502]
           },
           "id": 4503,
           "license": "GPL-3.0-or-later",
@@ -52720,12 +52240,7 @@
           "nodes": [
             {
               "id": 3699,
-              "literals": [
-                "solidity",
-                "^",
-                "0.7",
-                ".0"
-              ],
+              "literals": ["solidity", "^", "0.7", ".0"],
               "nodeType": "PragmaDirective",
               "src": "688:23:32"
             },
@@ -52870,9 +52385,7 @@
                   "src": "1979:11:32"
                 }
               ],
-              "contractDependencies": [
-                2152
-              ],
+              "contractDependencies": [2152],
               "contractKind": "interface",
               "documentation": {
                 "id": 3711,
@@ -52882,10 +52395,7 @@
               },
               "fullyImplemented": false,
               "id": 3733,
-              "linearizedBaseContracts": [
-                3733,
-                2152
-              ],
+              "linearizedBaseContracts": [3733, 2152],
               "name": "ICurrentAuthorizer",
               "nodeType": "ContractDefinition",
               "nodes": [
@@ -53126,16 +52636,11 @@
                   "src": "2447:15:32"
                 }
               ],
-              "contractDependencies": [
-                2075
-              ],
+              "contractDependencies": [2075],
               "contractKind": "contract",
               "fullyImplemented": true,
               "id": 4502,
-              "linearizedBaseContracts": [
-                4502,
-                2075
-              ],
+              "linearizedBaseContracts": [4502, 2075],
               "name": "veBALL2GaugeSetupCoordinator",
               "nodeType": "ContractDefinition",
               "nodes": [
@@ -53571,9 +53076,7 @@
                         "src": "3575:49:32"
                       },
                       {
-                        "assignments": [
-                          3785
-                        ],
+                        "assignments": [3785],
                         "declarations": [
                           {
                             "constant": false,
@@ -54773,10 +54276,7 @@
                             "id": 3872,
                             "name": "require",
                             "nodeType": "Identifier",
-                            "overloadedDeclarations": [
-                              -18,
-                              -18
-                            ],
+                            "overloadedDeclarations": [-18, -18],
                             "referencedDeclaration": -18,
                             "src": "4774:7:32",
                             "typeDescriptions": {
@@ -54804,9 +54304,7 @@
                         "src": "4774:91:32"
                       },
                       {
-                        "assignments": [
-                          3881
-                        ],
+                        "assignments": [3881],
                         "declarations": [
                           {
                             "constant": false,
@@ -55139,10 +54637,7 @@
                             "id": 3885,
                             "name": "require",
                             "nodeType": "Identifier",
-                            "overloadedDeclarations": [
-                              -18,
-                              -18
-                            ],
+                            "overloadedDeclarations": [-18, -18],
                             "referencedDeclaration": -18,
                             "src": "5009:7:32",
                             "typeDescriptions": {
@@ -55529,10 +55024,7 @@
                             "id": 3929,
                             "name": "require",
                             "nodeType": "Identifier",
-                            "overloadedDeclarations": [
-                              -18,
-                              -18
-                            ],
+                            "overloadedDeclarations": [-18, -18],
                             "referencedDeclaration": -18,
                             "src": "5775:7:32",
                             "typeDescriptions": {
@@ -55560,9 +55052,7 @@
                         "src": "5775:98:32"
                       },
                       {
-                        "assignments": [
-                          3938
-                        ],
+                        "assignments": [3938],
                         "declarations": [
                           {
                             "constant": false,
@@ -55895,10 +55385,7 @@
                             "id": 3942,
                             "name": "require",
                             "nodeType": "Identifier",
-                            "overloadedDeclarations": [
-                              -18,
-                              -18
-                            ],
+                            "overloadedDeclarations": [-18, -18],
                             "referencedDeclaration": -18,
                             "src": "6017:7:32",
                             "typeDescriptions": {
@@ -56337,9 +55824,7 @@
                     "src": "6622:251:32",
                     "statements": [
                       {
-                        "assignments": [
-                          3995
-                        ],
+                        "assignments": [3995],
                         "declarations": [
                           {
                             "constant": false,
@@ -56404,9 +55889,7 @@
                         "src": "6632:47:32"
                       },
                       {
-                        "assignments": [
-                          4000
-                        ],
+                        "assignments": [4000],
                         "declarations": [
                           {
                             "constant": false,
@@ -56648,9 +56131,7 @@
                     "src": "6920:945:32",
                     "statements": [
                       {
-                        "assignments": [
-                          4022
-                        ],
+                        "assignments": [4022],
                         "declarations": [
                           {
                             "constant": false,
@@ -56774,9 +56255,7 @@
                         "src": "7028:339:32"
                       },
                       {
-                        "assignments": [
-                          4029
-                        ],
+                        "assignments": [4029],
                         "declarations": [
                           {
                             "constant": false,
@@ -56841,9 +56320,7 @@
                         "src": "7378:47:32"
                       },
                       {
-                        "assignments": [
-                          4034
-                        ],
+                        "assignments": [4034],
                         "declarations": [
                           {
                             "constant": false,
@@ -57097,9 +56574,7 @@
                         "src": "7539:57:32"
                       },
                       {
-                        "assignments": [
-                          4053
-                        ],
+                        "assignments": [4053],
                         "declarations": [
                           {
                             "constant": false,
@@ -57339,9 +56814,7 @@
                         },
                         "id": 4078,
                         "initializationExpression": {
-                          "assignments": [
-                            4058
-                          ],
+                          "assignments": [4058],
                           "declarations": [
                             {
                               "constant": false,
@@ -57586,9 +57059,7 @@
                     "src": "7911:3195:32",
                     "statements": [
                       {
-                        "assignments": [
-                          4096
-                        ],
+                        "assignments": [4096],
                         "declarations": [
                           {
                             "constant": false,
@@ -57968,9 +57439,7 @@
                         "src": "8039:2059:32"
                       },
                       {
-                        "assignments": [
-                          4119
-                        ],
+                        "assignments": [4119],
                         "declarations": [
                           {
                             "constant": false,
@@ -58035,9 +57504,7 @@
                         "src": "10109:47:32"
                       },
                       {
-                        "assignments": [
-                          4124
-                        ],
+                        "assignments": [4124],
                         "declarations": [
                           {
                             "constant": false,
@@ -58163,9 +57630,7 @@
                         "src": "10167:91:32"
                       },
                       {
-                        "assignments": [
-                          4133
-                        ],
+                        "assignments": [4133],
                         "declarations": [
                           {
                             "constant": false,
@@ -58788,9 +58253,7 @@
                         "src": "10698:56:32"
                       },
                       {
-                        "assignments": [
-                          4181
-                        ],
+                        "assignments": [4181],
                         "declarations": [
                           {
                             "constant": false,
@@ -58856,9 +58319,7 @@
                           "src": "10887:145:32",
                           "statements": [
                             {
-                              "assignments": [
-                                4196
-                              ],
+                              "assignments": [4196],
                               "declarations": [
                                 {
                                   "constant": false,
@@ -59095,9 +58556,7 @@
                         },
                         "id": 4211,
                         "initializationExpression": {
-                          "assignments": [
-                            4186
-                          ],
+                          "assignments": [4186],
                           "declarations": [
                             {
                               "constant": false,
@@ -59342,9 +58801,7 @@
                     "src": "11153:2691:32",
                     "statements": [
                       {
-                        "assignments": [
-                          4229
-                        ],
+                        "assignments": [4229],
                         "declarations": [
                           {
                             "constant": false,
@@ -59644,9 +59101,7 @@
                         "src": "11278:1549:32"
                       },
                       {
-                        "assignments": [
-                          4247
-                        ],
+                        "assignments": [4247],
                         "declarations": [
                           {
                             "constant": false,
@@ -59711,9 +59166,7 @@
                         "src": "12838:47:32"
                       },
                       {
-                        "assignments": [
-                          4252
-                        ],
+                        "assignments": [4252],
                         "declarations": [
                           {
                             "constant": false,
@@ -59839,9 +59292,7 @@
                         "src": "12896:91:32"
                       },
                       {
-                        "assignments": [
-                          4261
-                        ],
+                        "assignments": [4261],
                         "declarations": [
                           {
                             "constant": false,
@@ -60464,9 +59915,7 @@
                         "src": "13432:57:32"
                       },
                       {
-                        "assignments": [
-                          4309
-                        ],
+                        "assignments": [4309],
                         "declarations": [
                           {
                             "constant": false,
@@ -60532,9 +59981,7 @@
                           "src": "13622:147:32",
                           "statements": [
                             {
-                              "assignments": [
-                                4324
-                              ],
+                              "assignments": [4324],
                               "declarations": [
                                 {
                                   "constant": false,
@@ -60771,9 +60218,7 @@
                         },
                         "id": 4339,
                         "initializationExpression": {
-                          "assignments": [
-                            4314
-                          ],
+                          "assignments": [4314],
                           "declarations": [
                             {
                               "constant": false,
@@ -61018,9 +60463,7 @@
                     "src": "13889:706:32",
                     "statements": [
                       {
-                        "assignments": [
-                          4357
-                        ],
+                        "assignments": [4357],
                         "declarations": [
                           {
                             "constant": false,
@@ -61128,9 +60571,7 @@
                         "src": "13899:222:32"
                       },
                       {
-                        "assignments": [
-                          4363
-                        ],
+                        "assignments": [4363],
                         "declarations": [
                           {
                             "constant": false,
@@ -61195,9 +60636,7 @@
                         "src": "14132:47:32"
                       },
                       {
-                        "assignments": [
-                          4368
-                        ],
+                        "assignments": [4368],
                         "declarations": [
                           {
                             "constant": false,
@@ -61451,9 +60890,7 @@
                         "src": "14291:50:32"
                       },
                       {
-                        "assignments": [
-                          4387
-                        ],
+                        "assignments": [4387],
                         "declarations": [
                           {
                             "constant": false,
@@ -61642,9 +61079,7 @@
                         },
                         "id": 4408,
                         "initializationExpression": {
-                          "assignments": [
-                            4392
-                          ],
+                          "assignments": [4392],
                           "declarations": [
                             {
                               "constant": false,
@@ -62972,12 +62407,8 @@
         "ast": {
           "absolutePath": "contracts/20220418-veBAL-fix/veBALGaugeFixCoordinator.sol",
           "exportedSymbols": {
-            "ICurrentAuthorizer": [
-              4535
-            ],
-            "veBALGaugeFixCoordinator": [
-              5058
-            ]
+            "ICurrentAuthorizer": [4535],
+            "veBALGaugeFixCoordinator": [5058]
           },
           "id": 5059,
           "license": "GPL-3.0-or-later",
@@ -62985,12 +62416,7 @@
           "nodes": [
             {
               "id": 4504,
-              "literals": [
-                "solidity",
-                "^",
-                "0.7",
-                ".0"
-              ],
+              "literals": ["solidity", "^", "0.7", ".0"],
               "nodeType": "PragmaDirective",
               "src": "688:23:33"
             },
@@ -63102,9 +62528,7 @@
                   "src": "1664:11:33"
                 }
               ],
-              "contractDependencies": [
-                2152
-              ],
+              "contractDependencies": [2152],
               "contractKind": "interface",
               "documentation": {
                 "id": 4513,
@@ -63114,10 +62538,7 @@
               },
               "fullyImplemented": false,
               "id": 4535,
-              "linearizedBaseContracts": [
-                4535,
-                2152
-              ],
+              "linearizedBaseContracts": [4535, 2152],
               "name": "ICurrentAuthorizer",
               "nodeType": "ContractDefinition",
               "nodes": [
@@ -63358,16 +62779,11 @@
                   "src": "2022:15:33"
                 }
               ],
-              "contractDependencies": [
-                2075
-              ],
+              "contractDependencies": [2075],
               "contractKind": "contract",
               "fullyImplemented": true,
               "id": 5058,
-              "linearizedBaseContracts": [
-                5058,
-                2075
-              ],
+              "linearizedBaseContracts": [5058, 2075],
               "name": "veBALGaugeFixCoordinator",
               "nodeType": "ContractDefinition",
               "nodes": [
@@ -63720,9 +63136,7 @@
                         "src": "2982:49:33"
                       },
                       {
-                        "assignments": [
-                          4574
-                        ],
+                        "assignments": [4574],
                         "declarations": [
                           {
                             "constant": false,
@@ -64636,10 +64050,7 @@
                             "id": 4643,
                             "name": "require",
                             "nodeType": "Identifier",
-                            "overloadedDeclarations": [
-                              -18,
-                              -18
-                            ],
+                            "overloadedDeclarations": [-18, -18],
                             "referencedDeclaration": -18,
                             "src": "3983:7:33",
                             "typeDescriptions": {
@@ -64667,9 +64078,7 @@
                         "src": "3983:91:33"
                       },
                       {
-                        "assignments": [
-                          4652
-                        ],
+                        "assignments": [4652],
                         "declarations": [
                           {
                             "constant": false,
@@ -65002,10 +64411,7 @@
                             "id": 4656,
                             "name": "require",
                             "nodeType": "Identifier",
-                            "overloadedDeclarations": [
-                              -18,
-                              -18
-                            ],
+                            "overloadedDeclarations": [-18, -18],
                             "referencedDeclaration": -18,
                             "src": "4218:7:33",
                             "typeDescriptions": {
@@ -65422,9 +64828,7 @@
                     "src": "4909:1100:33",
                     "statements": [
                       {
-                        "assignments": [
-                          4707
-                        ],
+                        "assignments": [4707],
                         "declarations": [
                           {
                             "constant": false,
@@ -65489,9 +64893,7 @@
                         "src": "4919:47:33"
                       },
                       {
-                        "assignments": [
-                          4712
-                        ],
+                        "assignments": [4712],
                         "declarations": [
                           {
                             "constant": false,
@@ -65975,9 +65377,7 @@
                         "src": "5354:58:33"
                       },
                       {
-                        "assignments": [
-                          4748
-                        ],
+                        "assignments": [4748],
                         "declarations": [
                           {
                             "constant": false,
@@ -66267,10 +65667,7 @@
                             "id": 4751,
                             "name": "require",
                             "nodeType": "Identifier",
-                            "overloadedDeclarations": [
-                              -18,
-                              -18
-                            ],
+                            "overloadedDeclarations": [-18, -18],
                             "referencedDeclaration": -18,
                             "src": "5502:7:33",
                             "typeDescriptions": {
@@ -66298,9 +65695,7 @@
                         "src": "5502:238:33"
                       },
                       {
-                        "assignments": [
-                          4768
-                        ],
+                        "assignments": [4768],
                         "declarations": [
                           {
                             "constant": false,
@@ -66767,9 +66162,7 @@
                     "src": "6055:739:33",
                     "statements": [
                       {
-                        "assignments": [
-                          4805
-                        ],
+                        "assignments": [4805],
                         "declarations": [
                           {
                             "constant": false,
@@ -66834,9 +66227,7 @@
                         "src": "6065:47:33"
                       },
                       {
-                        "assignments": [
-                          4810
-                        ],
+                        "assignments": [4810],
                         "declarations": [
                           {
                             "constant": false,
@@ -67090,9 +66481,7 @@
                         "src": "6240:57:33"
                       },
                       {
-                        "assignments": [
-                          4829
-                        ],
+                        "assignments": [4829],
                         "declarations": [
                           {
                             "constant": false,
@@ -67694,9 +67083,7 @@
                     "src": "6835:1384:33",
                     "statements": [
                       {
-                        "assignments": [
-                          4875
-                        ],
+                        "assignments": [4875],
                         "declarations": [
                           {
                             "constant": false,
@@ -67761,9 +67148,7 @@
                         "src": "6845:47:33"
                       },
                       {
-                        "assignments": [
-                          4880
-                        ],
+                        "assignments": [4880],
                         "declarations": [
                           {
                             "constant": false,
@@ -67984,10 +67369,7 @@
                             "id": 4885,
                             "name": "require",
                             "nodeType": "Identifier",
-                            "overloadedDeclarations": [
-                              -18,
-                              -18
-                            ],
+                            "overloadedDeclarations": [-18, -18],
                             "referencedDeclaration": -18,
                             "src": "7196:7:33",
                             "typeDescriptions": {
@@ -68015,9 +67397,7 @@
                         "src": "7196:105:33"
                       },
                       {
-                        "assignments": [
-                          4896
-                        ],
+                        "assignments": [4896],
                         "declarations": [
                           {
                             "constant": false,
@@ -68238,10 +67618,7 @@
                             "id": 4901,
                             "name": "require",
                             "nodeType": "Identifier",
-                            "overloadedDeclarations": [
-                              -18,
-                              -18
-                            ],
+                            "overloadedDeclarations": [-18, -18],
                             "referencedDeclaration": -18,
                             "src": "7414:7:33",
                             "typeDescriptions": {
@@ -68269,9 +67646,7 @@
                         "src": "7414:111:33"
                       },
                       {
-                        "assignments": [
-                          4912
-                        ],
+                        "assignments": [4912],
                         "declarations": [
                           {
                             "constant": false,
@@ -68492,10 +67867,7 @@
                             "id": 4917,
                             "name": "require",
                             "nodeType": "Identifier",
-                            "overloadedDeclarations": [
-                              -18,
-                              -18
-                            ],
+                            "overloadedDeclarations": [-18, -18],
                             "referencedDeclaration": -18,
                             "src": "7637:7:33",
                             "typeDescriptions": {
@@ -68523,9 +67895,7 @@
                         "src": "7637:109:33"
                       },
                       {
-                        "assignments": [
-                          4928
-                        ],
+                        "assignments": [4928],
                         "declarations": [
                           {
                             "constant": false,
@@ -70277,12 +69647,8 @@
         "ast": {
           "absolutePath": "contracts/20220420-smart-contract-wallet-checker/SmartWalletCheckerCoordinator.sol",
           "exportedSymbols": {
-            "ICurrentAuthorizer": [
-              5088
-            ],
-            "SmartWalletCheckerCoordinator": [
-              5406
-            ]
+            "ICurrentAuthorizer": [5088],
+            "SmartWalletCheckerCoordinator": [5406]
           },
           "id": 5407,
           "license": "GPL-3.0-or-later",
@@ -70290,12 +69656,7 @@
           "nodes": [
             {
               "id": 5060,
-              "literals": [
-                "solidity",
-                "^",
-                "0.7",
-                ".0"
-              ],
+              "literals": ["solidity", "^", "0.7", ".0"],
               "nodeType": "PragmaDirective",
               "src": "688:23:34"
             },
@@ -70374,9 +69735,7 @@
                   "src": "1425:11:34"
                 }
               ],
-              "contractDependencies": [
-                2152
-              ],
+              "contractDependencies": [2152],
               "contractKind": "interface",
               "documentation": {
                 "id": 5066,
@@ -70386,10 +69745,7 @@
               },
               "fullyImplemented": false,
               "id": 5088,
-              "linearizedBaseContracts": [
-                5088,
-                2152
-              ],
+              "linearizedBaseContracts": [5088, 2152],
               "name": "ICurrentAuthorizer",
               "nodeType": "ContractDefinition",
               "nodes": [
@@ -70630,16 +69986,11 @@
                   "src": "1788:15:34"
                 }
               ],
-              "contractDependencies": [
-                2075
-              ],
+              "contractDependencies": [2075],
               "contractKind": "contract",
               "fullyImplemented": true,
               "id": 5406,
-              "linearizedBaseContracts": [
-                5406,
-                2075
-              ],
+              "linearizedBaseContracts": [5406, 2075],
               "name": "SmartWalletCheckerCoordinator",
               "nodeType": "ContractDefinition",
               "nodes": [
@@ -70934,9 +70285,7 @@
                         "src": "2424:49:34"
                       },
                       {
-                        "assignments": [
-                          5123
-                        ],
+                        "assignments": [5123],
                         "declarations": [
                           {
                             "constant": false,
@@ -71850,10 +71199,7 @@
                             "id": 5192,
                             "name": "require",
                             "nodeType": "Identifier",
-                            "overloadedDeclarations": [
-                              -18,
-                              -18
-                            ],
+                            "overloadedDeclarations": [-18, -18],
                             "referencedDeclaration": -18,
                             "src": "3419:7:34",
                             "typeDescriptions": {
@@ -71881,9 +71227,7 @@
                         "src": "3419:91:34"
                       },
                       {
-                        "assignments": [
-                          5201
-                        ],
+                        "assignments": [5201],
                         "declarations": [
                           {
                             "constant": false,
@@ -72216,10 +71560,7 @@
                             "id": 5205,
                             "name": "require",
                             "nodeType": "Identifier",
-                            "overloadedDeclarations": [
-                              -18,
-                              -18
-                            ],
+                            "overloadedDeclarations": [-18, -18],
                             "referencedDeclaration": -18,
                             "src": "3654:7:34",
                             "typeDescriptions": {
@@ -72658,9 +71999,7 @@
                     "src": "4365:1214:34",
                     "statements": [
                       {
-                        "assignments": [
-                          5258
-                        ],
+                        "assignments": [5258],
                         "declarations": [
                           {
                             "constant": false,
@@ -72725,9 +72064,7 @@
                         "src": "4375:47:34"
                       },
                       {
-                        "assignments": [
-                          5263
-                        ],
+                        "assignments": [5263],
                         "declarations": [
                           {
                             "constant": false,
@@ -72853,9 +72190,7 @@
                         "src": "4432:143:34"
                       },
                       {
-                        "assignments": [
-                          5272
-                        ],
+                        "assignments": [5272],
                         "declarations": [
                           {
                             "constant": false,
@@ -74111,10 +73446,7 @@
                             "id": 5351,
                             "name": "require",
                             "nodeType": "Identifier",
-                            "overloadedDeclarations": [
-                              -18,
-                              -18
-                            ],
+                            "overloadedDeclarations": [-18, -18],
                             "referencedDeclaration": -18,
                             "src": "5419:7:34",
                             "typeDescriptions": {
@@ -74174,9 +73506,7 @@
                     "src": "5638:430:34",
                     "statements": [
                       {
-                        "assignments": [
-                          5368
-                        ],
+                        "assignments": [5368],
                         "declarations": [
                           {
                             "constant": false,
@@ -74241,9 +73571,7 @@
                         "src": "5648:47:34"
                       },
                       {
-                        "assignments": [
-                          5373
-                        ],
+                        "assignments": [5373],
                         "declarations": [
                           {
                             "constant": false,
@@ -74369,9 +73697,7 @@
                         "src": "5705:108:34"
                       },
                       {
-                        "assignments": [
-                          5382
-                        ],
+                        "assignments": [5382],
                         "declarations": [
                           {
                             "constant": false,
