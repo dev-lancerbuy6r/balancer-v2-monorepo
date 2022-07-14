@@ -1,4 +1,4 @@
-# 2022-04-22 - Distribution Scheduler
+# 2022-07-07 - Distribution Scheduler
 
 Deployment of the `DistributionScheduler`, which can be used to schedule token distributions to gauges in advance, making operations simpler.
 
