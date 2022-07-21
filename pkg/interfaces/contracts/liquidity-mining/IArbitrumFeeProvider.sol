@@ -14,6 +14,19 @@
 
 pragma solidity ^0.7.0;
 
-interface IOptimismGasLimitProvider {
-    function getOptimismGasLimit() external view returns (uint32 gasLimit);
+interface IArbitrumFeeProvider {
+    function getArbitrumFees()
+        external
+        view
+        returns (
+            uint256 gasLimit,
+            uint256 gasPrice,
+            uint256 maxSubmissionCost
+        );
+
+    function setArbitrumFees(
+        uint64 gasLimit,
+        uint64 gasPrice,
+        uint64 maxSubmissionCost
+    ) external;
 }
