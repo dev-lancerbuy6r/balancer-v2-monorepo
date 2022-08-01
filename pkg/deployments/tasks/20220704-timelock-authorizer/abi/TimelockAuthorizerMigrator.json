@@ -19,6 +19,11 @@
       {
         "components": [
           {
+            "internalType": "address",
+            "name": "grantee",
+            "type": "address"
+          },
+          {
             "internalType": "bytes32",
             "name": "role",
             "type": "bytes32"
@@ -29,8 +34,86 @@
             "type": "address"
           }
         ],
-        "internalType": "struct TimelockAuthorizerMigrator.OldRoleData[]",
+        "internalType": "struct TimelockAuthorizerMigrator.RoleData[]",
         "name": "_rolesData",
+        "type": "tuple[]"
+      },
+      {
+        "components": [
+          {
+            "internalType": "address",
+            "name": "grantee",
+            "type": "address"
+          },
+          {
+            "internalType": "bytes32",
+            "name": "role",
+            "type": "bytes32"
+          },
+          {
+            "internalType": "address",
+            "name": "target",
+            "type": "address"
+          }
+        ],
+        "internalType": "struct TimelockAuthorizerMigrator.RoleData[]",
+        "name": "_grantersData",
+        "type": "tuple[]"
+      },
+      {
+        "components": [
+          {
+            "internalType": "address",
+            "name": "grantee",
+            "type": "address"
+          },
+          {
+            "internalType": "bytes32",
+            "name": "role",
+            "type": "bytes32"
+          },
+          {
+            "internalType": "address",
+            "name": "target",
+            "type": "address"
+          }
+        ],
+        "internalType": "struct TimelockAuthorizerMigrator.RoleData[]",
+        "name": "_revokersData",
+        "type": "tuple[]"
+      },
+      {
+        "components": [
+          {
+            "internalType": "bytes32",
+            "name": "actionId",
+            "type": "bytes32"
+          },
+          {
+            "internalType": "uint256",
+            "name": "newDelay",
+            "type": "uint256"
+          }
+        ],
+        "internalType": "struct TimelockAuthorizerMigrator.DelayData[]",
+        "name": "_executeDelaysData",
+        "type": "tuple[]"
+      },
+      {
+        "components": [
+          {
+            "internalType": "bytes32",
+            "name": "actionId",
+            "type": "bytes32"
+          },
+          {
+            "internalType": "uint256",
+            "name": "newDelay",
+            "type": "uint256"
+          }
+        ],
+        "internalType": "struct TimelockAuthorizerMigrator.DelayData[]",
+        "name": "_grantDelaysData",
         "type": "tuple[]"
       }
     ],
@@ -78,7 +161,7 @@
   },
   {
     "inputs": [],
-    "name": "GRANT_PERMISSION_ACTION_ID",
+    "name": "GENERAL_PERMISSION_SPECIFIER",
     "outputs": [
       {
         "internalType": "bytes32",
@@ -91,28 +174,9 @@
   },
   {
     "inputs": [],
-    "name": "REVOKE_PERMISSION_ACTION_ID",
-    "outputs": [
-      {
-        "internalType": "bytes32",
-        "name": "",
-        "type": "bytes32"
-      }
-    ],
-    "stateMutability": "view",
-    "type": "function"
-  },
-  {
-    "inputs": [],
-    "name": "WHATEVER",
-    "outputs": [
-      {
-        "internalType": "bytes32",
-        "name": "",
-        "type": "bytes32"
-      }
-    ],
-    "stateMutability": "view",
+    "name": "executeDelays",
+    "outputs": [],
+    "stateMutability": "nonpayable",
     "type": "function"
   },
   {
@@ -120,45 +184,6 @@
     "name": "finalizeMigration",
     "outputs": [],
     "stateMutability": "nonpayable",
-    "type": "function"
-  },
-  {
-    "inputs": [],
-    "name": "isComplete",
-    "outputs": [
-      {
-        "internalType": "bool",
-        "name": "",
-        "type": "bool"
-      }
-    ],
-    "stateMutability": "view",
-    "type": "function"
-  },
-  {
-    "inputs": [
-      {
-        "internalType": "uint256",
-        "name": "n",
-        "type": "uint256"
-      }
-    ],
-    "name": "migrate",
-    "outputs": [],
-    "stateMutability": "nonpayable",
-    "type": "function"
-  },
-  {
-    "inputs": [],
-    "name": "migratedRoles",
-    "outputs": [
-      {
-        "internalType": "uint256",
-        "name": "",
-        "type": "uint256"
-      }
-    ],
-    "stateMutability": "view",
     "type": "function"
   },
   {
@@ -181,30 +206,6 @@
       {
         "internalType": "contract IBasicAuthorizer",
         "name": "",
-        "type": "address"
-      }
-    ],
-    "stateMutability": "view",
-    "type": "function"
-  },
-  {
-    "inputs": [
-      {
-        "internalType": "uint256",
-        "name": "",
-        "type": "uint256"
-      }
-    ],
-    "name": "rolesData",
-    "outputs": [
-      {
-        "internalType": "bytes32",
-        "name": "role",
-        "type": "bytes32"
-      },
-      {
-        "internalType": "address",
-        "name": "target",
         "type": "address"
       }
     ],
@@ -235,6 +236,13 @@
       }
     ],
     "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "startRootTransfer",
+    "outputs": [],
+    "stateMutability": "nonpayable",
     "type": "function"
   },
   {

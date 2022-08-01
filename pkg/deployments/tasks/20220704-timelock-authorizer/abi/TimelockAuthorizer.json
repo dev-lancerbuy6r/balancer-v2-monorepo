@@ -89,6 +89,19 @@
     "inputs": [
       {
         "indexed": true,
+        "internalType": "address",
+        "name": "pendingRoot",
+        "type": "address"
+      }
+    ],
+    "name": "PendingRootSet",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": true,
         "internalType": "bytes32",
         "name": "actionId",
         "type": "bytes32"
@@ -175,6 +188,19 @@
   },
   {
     "inputs": [],
+    "name": "GENERAL_PERMISSION_SPECIFIER",
+    "outputs": [
+      {
+        "internalType": "bytes32",
+        "name": "",
+        "type": "bytes32"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
     "name": "GRANT_ACTION_ID",
     "outputs": [
       {
@@ -189,6 +215,19 @@
   {
     "inputs": [],
     "name": "MAX_DELAY",
+    "outputs": [
+      {
+        "internalType": "uint256",
+        "name": "",
+        "type": "uint256"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "MIN_DELAY",
     "outputs": [
       {
         "internalType": "uint256",
@@ -226,19 +265,6 @@
     "type": "function"
   },
   {
-    "inputs": [],
-    "name": "WHATEVER",
-    "outputs": [
-      {
-        "internalType": "bytes32",
-        "name": "",
-        "type": "bytes32"
-      }
-    ],
-    "stateMutability": "view",
-    "type": "function"
-  },
-  {
     "inputs": [
       {
         "internalType": "uint256",
@@ -247,6 +273,35 @@
       }
     ],
     "name": "canExecute",
+    "outputs": [
+      {
+        "internalType": "bool",
+        "name": "",
+        "type": "bool"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "bytes32",
+        "name": "actionId",
+        "type": "bytes32"
+      },
+      {
+        "internalType": "address",
+        "name": "account",
+        "type": "address"
+      },
+      {
+        "internalType": "address",
+        "name": "where",
+        "type": "address"
+      }
+    ],
+    "name": "canGrant",
     "outputs": [
       {
         "internalType": "bool",
@@ -302,14 +357,9 @@
         "internalType": "address",
         "name": "where",
         "type": "address"
-      },
-      {
-        "internalType": "bytes32",
-        "name": "how",
-        "type": "bytes32"
       }
     ],
-    "name": "canPerformOrWhatever",
+    "name": "canRevoke",
     "outputs": [
       {
         "internalType": "bool",
@@ -334,22 +384,10 @@
     "type": "function"
   },
   {
-    "inputs": [
-      {
-        "internalType": "bytes32",
-        "name": "",
-        "type": "bytes32"
-      }
-    ],
-    "name": "delaysPerActionId",
-    "outputs": [
-      {
-        "internalType": "uint256",
-        "name": "",
-        "type": "uint256"
-      }
-    ],
-    "stateMutability": "view",
+    "inputs": [],
+    "name": "claimRoot",
+    "outputs": [],
+    "stateMutability": "nonpayable",
     "type": "function"
   },
   {
@@ -396,14 +434,65 @@
         "internalType": "bytes32",
         "name": "actionId",
         "type": "bytes32"
-      },
+      }
+    ],
+    "name": "getActionIdDelay",
+    "outputs": [
+      {
+        "internalType": "uint256",
+        "name": "",
+        "type": "uint256"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "executionId",
+        "type": "uint256"
+      }
+    ],
+    "name": "getExecuteExecutionActionId",
+    "outputs": [
       {
         "internalType": "bytes32",
-        "name": "how",
+        "name": "",
         "type": "bytes32"
       }
     ],
-    "name": "getActionId",
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "getExecutor",
+    "outputs": [
+      {
+        "internalType": "address",
+        "name": "",
+        "type": "address"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "bytes32",
+        "name": "baseActionId",
+        "type": "bytes32"
+      },
+      {
+        "internalType": "bytes32",
+        "name": "specifier",
+        "type": "bytes32"
+      }
+    ],
+    "name": "getExtendedActionId",
     "outputs": [
       {
         "internalType": "bytes32",
@@ -415,6 +504,70 @@
     "type": "function"
   },
   {
+    "inputs": [
+      {
+        "internalType": "bytes32",
+        "name": "actionId",
+        "type": "bytes32"
+      }
+    ],
+    "name": "getGrantPermissionActionId",
+    "outputs": [
+      {
+        "internalType": "bytes32",
+        "name": "",
+        "type": "bytes32"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "getPendingRoot",
+    "outputs": [
+      {
+        "internalType": "address",
+        "name": "",
+        "type": "address"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "bytes32",
+        "name": "actionId",
+        "type": "bytes32"
+      }
+    ],
+    "name": "getRevokePermissionActionId",
+    "outputs": [
+      {
+        "internalType": "bytes32",
+        "name": "",
+        "type": "bytes32"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "getRoot",
+    "outputs": [
+      {
+        "internalType": "address",
+        "name": "",
+        "type": "address"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
     "inputs": [],
     "name": "getRootTransferDelay",
     "outputs": [
@@ -422,6 +575,76 @@
         "internalType": "uint256",
         "name": "",
         "type": "uint256"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "bytes32",
+        "name": "actionId",
+        "type": "bytes32"
+      }
+    ],
+    "name": "getScheduleDelayActionId",
+    "outputs": [
+      {
+        "internalType": "bytes32",
+        "name": "",
+        "type": "bytes32"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "scheduledExecutionId",
+        "type": "uint256"
+      }
+    ],
+    "name": "getScheduledExecution",
+    "outputs": [
+      {
+        "components": [
+          {
+            "internalType": "address",
+            "name": "where",
+            "type": "address"
+          },
+          {
+            "internalType": "bytes",
+            "name": "data",
+            "type": "bytes"
+          },
+          {
+            "internalType": "bool",
+            "name": "executed",
+            "type": "bool"
+          },
+          {
+            "internalType": "bool",
+            "name": "cancelled",
+            "type": "bool"
+          },
+          {
+            "internalType": "bool",
+            "name": "protected",
+            "type": "bool"
+          },
+          {
+            "internalType": "uint256",
+            "name": "executableAt",
+            "type": "uint256"
+          }
+        ],
+        "internalType": "struct TimelockAuthorizer.ScheduledExecution",
+        "name": "",
+        "type": "tuple"
       }
     ],
     "stateMutability": "view",
@@ -508,14 +731,28 @@
         "internalType": "address",
         "name": "where",
         "type": "address"
-      },
-      {
-        "internalType": "bytes32",
-        "name": "how",
-        "type": "bytes32"
       }
     ],
-    "name": "hasPermissionOrWhatever",
+    "name": "isGranter",
+    "outputs": [
+      {
+        "internalType": "bool",
+        "name": "",
+        "type": "bool"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "address",
+        "name": "account",
+        "type": "address"
+      }
+    ],
+    "name": "isPendingRoot",
     "outputs": [
       {
         "internalType": "bool",
@@ -530,11 +767,50 @@
     "inputs": [
       {
         "internalType": "bytes32",
-        "name": "",
+        "name": "actionId",
         "type": "bytes32"
+      },
+      {
+        "internalType": "address",
+        "name": "account",
+        "type": "address"
+      },
+      {
+        "internalType": "address",
+        "name": "where",
+        "type": "address"
       }
     ],
-    "name": "isPermissionGranted",
+    "name": "isPermissionGrantedOnTarget",
+    "outputs": [
+      {
+        "internalType": "bool",
+        "name": "",
+        "type": "bool"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "bytes32",
+        "name": "actionId",
+        "type": "bytes32"
+      },
+      {
+        "internalType": "address",
+        "name": "account",
+        "type": "address"
+      },
+      {
+        "internalType": "address",
+        "name": "where",
+        "type": "address"
+      }
+    ],
+    "name": "isRevoker",
     "outputs": [
       {
         "internalType": "bool",
@@ -587,7 +863,7 @@
         "type": "bool"
       }
     ],
-    "name": "manageGrantPermission",
+    "name": "manageGranter",
     "outputs": [],
     "stateMutability": "nonpayable",
     "type": "function"
@@ -615,7 +891,7 @@
         "type": "bool"
       }
     ],
-    "name": "manageRevokePermission",
+    "name": "manageRevoker",
     "outputs": [],
     "stateMutability": "nonpayable",
     "type": "function"
@@ -688,19 +964,6 @@
     "name": "revokePermissions",
     "outputs": [],
     "stateMutability": "nonpayable",
-    "type": "function"
-  },
-  {
-    "inputs": [],
-    "name": "root",
-    "outputs": [
-      {
-        "internalType": "address",
-        "name": "",
-        "type": "address"
-      }
-    ],
-    "stateMutability": "view",
     "type": "function"
   },
   {
@@ -856,50 +1119,6 @@
   {
     "inputs": [
       {
-        "internalType": "uint256",
-        "name": "",
-        "type": "uint256"
-      }
-    ],
-    "name": "scheduledExecutions",
-    "outputs": [
-      {
-        "internalType": "address",
-        "name": "where",
-        "type": "address"
-      },
-      {
-        "internalType": "bytes",
-        "name": "data",
-        "type": "bytes"
-      },
-      {
-        "internalType": "bool",
-        "name": "executed",
-        "type": "bool"
-      },
-      {
-        "internalType": "bool",
-        "name": "cancelled",
-        "type": "bool"
-      },
-      {
-        "internalType": "bool",
-        "name": "protected",
-        "type": "bool"
-      },
-      {
-        "internalType": "uint256",
-        "name": "executableAt",
-        "type": "uint256"
-      }
-    ],
-    "stateMutability": "view",
-    "type": "function"
-  },
-  {
-    "inputs": [
-      {
         "internalType": "bytes32",
         "name": "actionId",
         "type": "bytes32"
@@ -919,11 +1138,11 @@
     "inputs": [
       {
         "internalType": "address",
-        "name": "newRoot",
+        "name": "pendingRoot",
         "type": "address"
       }
     ],
-    "name": "setRoot",
+    "name": "setPendingRoot",
     "outputs": [],
     "stateMutability": "nonpayable",
     "type": "function"
