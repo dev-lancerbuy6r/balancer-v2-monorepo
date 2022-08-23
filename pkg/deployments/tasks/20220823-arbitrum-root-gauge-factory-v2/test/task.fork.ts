@@ -4,7 +4,7 @@ import { Contract } from 'ethers';
 
 import { BigNumber, fp, FP_SCALING_FACTOR } from '@balancer-labs/v2-helpers/src/numbers';
 import { SignerWithAddress } from '@nomiclabs/hardhat-ethers/dist/src/signer-with-address';
-import { advanceTime, currentWeekTimestamp, DAY, WEEK } from '@balancer-labs/v2-helpers/src/time';
+import { advanceTime, currentTimestamp, currentWeekTimestamp, DAY, WEEK } from '@balancer-labs/v2-helpers/src/time';
 import * as expectEvent from '@balancer-labs/v2-helpers/src/test/expectEvent';
 
 import { describeForkTest } from '../../../src/forkTests';
@@ -15,8 +15,9 @@ import { expectEqualWithError } from '@balancer-labs/v2-helpers/src/test/relativ
 import { ZERO_ADDRESS } from '@balancer-labs/v2-helpers/src/constants';
 import { range } from 'lodash';
 import { expectTransferEvent } from '@balancer-labs/v2-helpers/src/test/expectTransfer';
+import { actionId } from '@balancer-labs/v2-helpers/src/models/misc/actions';
 
-describeForkTest('ArbitrumRootGaugeFactory', 'mainnet', 14600000, function () {
+describeForkTest('ArbitrumRootGaugeFactoryV2', 'mainnet', 15397200, function () {
   let veBALHolder: SignerWithAddress, admin: SignerWithAddress, recipient: SignerWithAddress;
   let factory: Contract, gauge: Contract;
   let vault: Contract,
@@ -29,11 +30,13 @@ describeForkTest('ArbitrumRootGaugeFactory', 'mainnet', 14600000, function () {
 
   let task: Task;
 
-  const VEBAL_HOLDER = '0xCB3593C7c0dFe13129Ff2B6add9bA402f76c797e';
+  const VEBAL_HOLDER = '0xd519D5704B41511951C8CF9f65Fee9AB9beF2611';
   const GOV_MULTISIG = '0x10A19e7eE7d7F8a52822f6817de8ea18204F2e4f';
 
+  const weightCap = fp(0.001);
+
   before('run task', async () => {
-    task = new Task('20220413-arbitrum-root-gauge-factory', TaskMode.TEST, getForkedNetwork(hre));
+    task = new Task('20220823-arbitrum-root-gauge-factory-v2', TaskMode.TEST, getForkedNetwork(hre));
     await task.run({ force: true });
     factory = await task.deployedInstance('ArbitrumRootGaugeFactory');
   });
@@ -52,25 +55,25 @@ describeForkTest('ArbitrumRootGaugeFactory', 'mainnet', 14600000, function () {
 
   before('setup contracts', async () => {
     const vaultTask = new Task('20210418-vault', TaskMode.READ_ONLY, getForkedNetwork(hre));
-    vault = await vaultTask.instanceAt('Vault', '0xBA12222222228d8Ba445958a75a0704d566BF2C8'); // vaultTask.output({ network: 'mainnet' }).Vault
+    vault = await vaultTask.instanceAt('Vault', vaultTask.output({ network: 'mainnet' }).Vault);
     authorizer = await vaultTask.instanceAt('Authorizer', await vault.getAuthorizer());
 
     const authorizerAdaptorTask = new Task('20220325-authorizer-adaptor', TaskMode.READ_ONLY, getForkedNetwork(hre));
     authorizerAdaptor = await authorizerAdaptorTask.instanceAt(
       'AuthorizerAdaptor',
-      '0x8f42adbba1b16eaae3bb5754915e0d06059add75' // authorizerAdaptorTask.output({ network: 'mainnet' }).AuthorizerAdaptor
+      authorizerAdaptorTask.output({ network: 'mainnet' }).AuthorizerAdaptor
     );
 
-    const gaugeAdderTask = new Task('20220325-gauge-adder', TaskMode.READ_ONLY, getForkedNetwork(hre));
+    const gaugeAdderTask = new Task('20220628-gauge-adder-v2', TaskMode.READ_ONLY, getForkedNetwork(hre));
     gaugeAdder = await gaugeAdderTask.instanceAt(
       'GaugeAdder',
-      '0xEd5ba579bB5D516263ff6E1C10fcAc1040075Fe2' // gaugeAdderTask.output({ network: 'mainnet' }).GaugeAdder
+      gaugeAdderTask.output({ network: 'mainnet' }).GaugeAdder
     );
 
     const balancerTokenAdminTask = new Task('20220325-balancer-token-admin', TaskMode.READ_ONLY, getForkedNetwork(hre));
     BALTokenAdmin = await balancerTokenAdminTask.instanceAt(
       'BalancerTokenAdmin',
-      '0xf302f9F50958c5593770FDf4d4812309fF77414f' // balancerTokenAdminTask.output({ network: 'mainnet' }).BalancerTokenAdmin
+      balancerTokenAdminTask.output({ network: 'mainnet' }).BalancerTokenAdmin
     );
 
     BAL = await BALTokenAdmin.getBalancerToken();
@@ -78,20 +81,17 @@ describeForkTest('ArbitrumRootGaugeFactory', 'mainnet', 14600000, function () {
     const gaugeControllerTask = new Task('20220325-gauge-controller', TaskMode.READ_ONLY, getForkedNetwork(hre));
     gaugeController = await gaugeControllerTask.instanceAt(
       'GaugeController',
-      '0xC128468b7Ce63eA702C1f104D55A2566b13D3ABD' // gaugeControllerTask.output({ network: 'mainnet' }).GaugeController
+      gaugeControllerTask.output({ network: 'mainnet' }).GaugeController
     );
   });
 
   it('create gauge', async () => {
-    const tx = await factory.create(recipient.address);
-    const event = expectEvent.inReceipt(await tx.wait(), 'ArbitrumRootGaugeCreated');
+    const tx = await factory.create(recipient.address, weightCap);
+    const event = expectEvent.inReceipt(await tx.wait(), 'GaugeCreated');
 
     gauge = await task.instanceAt('ArbitrumRootGauge', event.args.gauge);
-    expect(event.args.recipient).to.equal(recipient.address);
 
     expect(await factory.isGaugeFromFactory(gauge.address)).to.be.true;
-    expect(await factory.getRecipientGauge(recipient.address)).to.equal(gauge.address);
-    expect(await factory.getGaugeRecipient(gauge.address)).to.equal(recipient.address);
   });
 
   it('grant permissions', async () => {
@@ -99,11 +99,10 @@ describeForkTest('ArbitrumRootGaugeFactory', 'mainnet', 14600000, function () {
     // gauges from said factory to the GaugeController.
     const govMultisig = await impersonate(GOV_MULTISIG, fp(100));
 
-    const selectors = ['addGaugeFactory', 'addArbitrumGauge'].map((method) => gaugeAdder.interface.getSighash(method));
     await Promise.all(
-      selectors.map(
-        async (selector) =>
-          await authorizer.connect(govMultisig).grantRole(await gaugeAdder.getActionId(selector), admin.address)
+      ['addGaugeFactory', 'addArbitrumGauge'].map(
+        async (method) =>
+          await authorizer.connect(govMultisig).grantRole(await actionId(gaugeAdder, method), admin.address)
       )
     );
 
@@ -114,28 +113,33 @@ describeForkTest('ArbitrumRootGaugeFactory', 'mainnet', 14600000, function () {
   });
 
   it('add gauge to gauge controller', async () => {
-    await gaugeAdder.addGaugeFactory(factory.address, 4); // Arbitrum is Gauge Type 4
-    await gaugeAdder.addArbitrumGauge(gauge.address);
+    await gaugeAdder.connect(admin).addGaugeFactory(factory.address, 4); // Arbitrum is Gauge Type 4
+    await gaugeAdder.connect(admin).addArbitrumGauge(gauge.address);
 
     expect(await gaugeController.gauge_exists(gauge.address)).to.be.true;
   });
 
   it('vote for gauge', async () => {
     expect(await gaugeController.get_gauge_weight(gauge.address)).to.equal(0);
+    expect(await gauge.getCappedRelativeWeight(await currentTimestamp())).to.equal(0);
+
     await gaugeController.connect(veBALHolder).vote_for_gauge_weights(gauge.address, 10000); // Max voting power is 10k points
 
     // We now need to go through an epoch for the votes to be locked in
     await advanceTime(DAY * 8);
 
     await gaugeController.checkpoint();
-    expect(await gaugeController['gauge_relative_weight(address)'](gauge.address)).to.be.gt(0);
+    // Gauge weight is equal to the cap, and controller weight for the gauge is greater than the cap.
+    expect(
+      await gaugeController['gauge_relative_weight(address,uint256)'](gauge.address, await currentWeekTimestamp())
+    ).to.be.gt(weightCap);
+    expect(await gauge.getCappedRelativeWeight(await currentTimestamp())).to.equal(weightCap);
   });
 
   it('mint & bridge tokens', async () => {
     // The gauge has votes for this week, and it will mint the first batch of tokens. We store the current gauge
     // relative weight, as it will change as time goes by due to vote decay.
     const firstMintWeekTimestamp = await currentWeekTimestamp();
-    const gaugeRelativeWeight = await gaugeController['gauge_relative_weight(address)'](gauge.address);
 
     const calldata = gauge.interface.encodeFunctionData('checkpoint');
 
@@ -162,7 +166,8 @@ describeForkTest('ArbitrumRootGaugeFactory', 'mainnet', 14600000, function () {
     // The amount of tokens minted should equal the weekly emissions rate times the relative weight of the gauge
     const weeklyRate = (await BALTokenAdmin.getInflationRate()).mul(WEEK);
 
-    const expectedEmissions = gaugeRelativeWeight.mul(weeklyRate).div(FP_SCALING_FACTOR);
+    // Note that instead of the weight, we use the cap (since we expect for the weight to be larger than the cap)
+    const expectedEmissions = weightCap.mul(weeklyRate).div(FP_SCALING_FACTOR);
     expectEqualWithError(actualEmissions, expectedEmissions, 0.001);
 
     // Tokens are minted for the gauge
@@ -203,12 +208,17 @@ describeForkTest('ArbitrumRootGaugeFactory', 'mainnet', 14600000, function () {
       )
     );
 
-    // The amount of tokens minted should equal the sum of the weekly emissions rate times the relative weight of the
-    // gauge (this assumes we're not crossing an emissions rate epoch so that the inflation remains constant).
+    // We require that they're all above the cap for simplicity - this lets us use the cap as each week's weight (and
+    // also tests cap behavior).
+    for (const relativeWeight of relativeWeights) {
+      expect(relativeWeight).to.be.gt(weightCap);
+    }
+
+    // The amount of tokens allocated to the gauge should equal the sum of the weekly emissions rate times the weight
+    // cap.
     const weeklyRate = (await BALTokenAdmin.getInflationRate()).mul(WEEK);
-    const expectedEmissions = relativeWeights
-      .map((weight) => weight.mul(weeklyRate).div(FP_SCALING_FACTOR))
-      .reduce((sum, value) => sum.add(value));
+    // Note that instead of the weight, we use the cap (since we expect for the weight to be larger than the cap)
+    const expectedEmissions = weightCap.mul(numberOfWeeks).mul(weeklyRate).div(FP_SCALING_FACTOR);
 
     const calldata = gauge.interface.encodeFunctionData('checkpoint');
     const tx = await authorizerAdaptor
@@ -224,26 +234,28 @@ describeForkTest('ArbitrumRootGaugeFactory', 'mainnet', 14600000, function () {
     );
 
     // Tokens are minted for the gauge
-    expectTransferEvent(
+    const transferEvent = expectTransferEvent(
       await tx.wait(),
       {
         from: ZERO_ADDRESS,
         to: gauge.address,
-        value: expectedEmissions,
       },
       BAL
     );
+
+    expect(transferEvent.args.value).to.be.almostEqual(expectedEmissions);
 
     // And the gauge then deposits those in the predicate via the bridge mechanism
     const bridgeInterface = new ethers.utils.Interface([
       'event DepositInitiated(address l1Token, address indexed from, address indexed to, uint256 indexed sequenceNumber, uint256 amount)',
     ]);
 
-    expectEvent.inIndirectReceipt(await tx.wait(), bridgeInterface, 'DepositInitiated', {
+    const depositEvent = expectEvent.inIndirectReceipt(await tx.wait(), bridgeInterface, 'DepositInitiated', {
       from: gauge.address,
       to: recipient.address,
       l1Token: BAL,
-      amount: expectedEmissions,
     });
+
+    expect(depositEvent.args.amount).to.be.almostEqual(expectedEmissions);
   });
 });
