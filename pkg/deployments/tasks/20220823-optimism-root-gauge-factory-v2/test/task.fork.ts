@@ -4,7 +4,7 @@ import { Contract } from 'ethers';
 
 import { BigNumber, fp, FP_SCALING_FACTOR } from '@balancer-labs/v2-helpers/src/numbers';
 import { SignerWithAddress } from '@nomiclabs/hardhat-ethers/dist/src/signer-with-address';
-import { advanceTime, currentWeekTimestamp, DAY, WEEK } from '@balancer-labs/v2-helpers/src/time';
+import { advanceTime, currentTimestamp, currentWeekTimestamp, DAY, WEEK } from '@balancer-labs/v2-helpers/src/time';
 import * as expectEvent from '@balancer-labs/v2-helpers/src/test/expectEvent';
 
 import { describeForkTest } from '../../../src/forkTests';
@@ -15,12 +15,9 @@ import { expectEqualWithError } from '@balancer-labs/v2-helpers/src/test/relativ
 import { ZERO_ADDRESS } from '@balancer-labs/v2-helpers/src/constants';
 import { range } from 'lodash';
 import { expectTransferEvent } from '@balancer-labs/v2-helpers/src/test/expectTransfer';
+import { actionId } from '@balancer-labs/v2-helpers/src/models/misc/actions';
 
-// We currently do not have a GaugeAdder which supports deploying gauges with a type of "Optimism".
-// We then place the gauge deployed for this test into the "Arbitrum" type.
-// In production a proper gauge type should be created for the gauges deployed by this factory.
-
-describeForkTest('OptimismRootGaugeFactory', 'mainnet', 14850000, function () {
+describeForkTest('OptimismRootGaugeFactoryV2', 'mainnet', 15397200, function () {
   let veBALHolder: SignerWithAddress, admin: SignerWithAddress, recipient: SignerWithAddress;
   let factory: Contract, gauge: Contract;
   let vault: Contract,
@@ -34,11 +31,13 @@ describeForkTest('OptimismRootGaugeFactory', 'mainnet', 14850000, function () {
   let task: Task;
   let OptimismBAL: string;
 
-  const VEBAL_HOLDER = '0xCB3593C7c0dFe13129Ff2B6add9bA402f76c797e';
+  const VEBAL_HOLDER = '0xd519D5704B41511951C8CF9f65Fee9AB9beF2611';
   const GOV_MULTISIG = '0x10A19e7eE7d7F8a52822f6817de8ea18204F2e4f';
 
+  const weightCap = fp(0.001);
+
   before('run task', async () => {
-    task = new Task('20220628-optimism-root-gauge-factory', TaskMode.TEST, getForkedNetwork(hre));
+    task = new Task('20220823-optimism-root-gauge-factory-v2', TaskMode.TEST, getForkedNetwork(hre));
     ({ OptimismBAL } = task.input());
     await task.run({ force: true });
     factory = await task.deployedInstance('OptimismRootGaugeFactory');
@@ -64,7 +63,7 @@ describeForkTest('OptimismRootGaugeFactory', 'mainnet', 14850000, function () {
     const authorizerAdaptorTask = new Task('20220325-authorizer-adaptor', TaskMode.READ_ONLY, getForkedNetwork(hre));
     authorizerAdaptor = await authorizerAdaptorTask.deployedInstance('AuthorizerAdaptor');
 
-    const gaugeAdderTask = new Task('20220325-gauge-adder', TaskMode.READ_ONLY, getForkedNetwork(hre));
+    const gaugeAdderTask = new Task('20220628-gauge-adder-v2', TaskMode.READ_ONLY, getForkedNetwork(hre));
     gaugeAdder = await gaugeAdderTask.deployedInstance('GaugeAdder');
 
     const balancerTokenAdminTask = new Task('20220325-balancer-token-admin', TaskMode.READ_ONLY, getForkedNetwork(hre));
@@ -74,21 +73,15 @@ describeForkTest('OptimismRootGaugeFactory', 'mainnet', 14850000, function () {
 
     const gaugeControllerTask = new Task('20220325-gauge-controller', TaskMode.READ_ONLY, getForkedNetwork(hre));
     gaugeController = await gaugeControllerTask.deployedInstance('GaugeController');
-
-    // Remove the existing vote to free up some voting power.
-    await gaugeController.connect(veBALHolder).vote_for_gauge_weights('0xE867AD0a48e8f815DC0cda2CDb275e0F163A480b', 0);
   });
 
   it('create gauge', async () => {
-    const tx = await factory.create(recipient.address);
-    const event = expectEvent.inReceipt(await tx.wait(), 'OptimismRootGaugeCreated');
+    const tx = await factory.create(recipient.address, weightCap);
+    const event = expectEvent.inReceipt(await tx.wait(), 'GaugeCreated');
 
     gauge = await task.instanceAt('OptimismRootGauge', event.args.gauge);
-    expect(event.args.recipient).to.equal(recipient.address);
 
     expect(await factory.isGaugeFromFactory(gauge.address)).to.be.true;
-    expect(await factory.getRecipientGauge(recipient.address)).to.equal(gauge.address);
-    expect(await factory.getGaugeRecipient(gauge.address)).to.equal(recipient.address);
   });
 
   it('grant permissions', async () => {
@@ -96,11 +89,10 @@ describeForkTest('OptimismRootGaugeFactory', 'mainnet', 14850000, function () {
     // gauges from said factory to the GaugeController.
     const govMultisig = await impersonate(GOV_MULTISIG, fp(100));
 
-    const selectors = ['addGaugeFactory', 'addArbitrumGauge'].map((method) => gaugeAdder.interface.getSighash(method));
     await Promise.all(
-      selectors.map(
-        async (selector) =>
-          await authorizer.connect(govMultisig).grantRole(await gaugeAdder.getActionId(selector), admin.address)
+      ['addGaugeFactory', 'addOptimismGauge'].map(
+        async (method) =>
+          await authorizer.connect(govMultisig).grantRole(await actionId(gaugeAdder, method), admin.address)
       )
     );
 
@@ -111,28 +103,33 @@ describeForkTest('OptimismRootGaugeFactory', 'mainnet', 14850000, function () {
   });
 
   it('add gauge to gauge controller', async () => {
-    await gaugeAdder.addGaugeFactory(factory.address, 4); // Arbitrum is Gauge Type 4
-    await gaugeAdder.addArbitrumGauge(gauge.address);
+    await gaugeAdder.connect(admin).addGaugeFactory(factory.address, 5); // Optimism is Gauge Type 5
+    await gaugeAdder.connect(admin).addOptimismGauge(gauge.address);
 
     expect(await gaugeController.gauge_exists(gauge.address)).to.be.true;
   });
 
   it('vote for gauge', async () => {
     expect(await gaugeController.get_gauge_weight(gauge.address)).to.equal(0);
+    expect(await gauge.getCappedRelativeWeight(await currentTimestamp())).to.equal(0);
+
     await gaugeController.connect(veBALHolder).vote_for_gauge_weights(gauge.address, 10000); // Max voting power is 10k points
 
     // We now need to go through an epoch for the votes to be locked in
     await advanceTime(DAY * 8);
 
     await gaugeController.checkpoint();
-    expect(await gaugeController['gauge_relative_weight(address)'](gauge.address)).to.be.gt(0);
+    // Gauge weight is equal to the cap, and controller weight for the gauge is greater than the cap.
+    expect(
+      await gaugeController['gauge_relative_weight(address,uint256)'](gauge.address, await currentWeekTimestamp())
+    ).to.be.gt(weightCap);
+    expect(await gauge.getCappedRelativeWeight(await currentTimestamp())).to.equal(weightCap);
   });
 
   it('mint & bridge tokens', async () => {
     // The gauge has votes for this week, and it will mint the first batch of tokens. We store the current gauge
     // relative weight, as it will change as time goes by due to vote decay.
     const firstMintWeekTimestamp = await currentWeekTimestamp();
-    const gaugeRelativeWeight = await gaugeController['gauge_relative_weight(address)'](gauge.address);
 
     const calldata = gauge.interface.encodeFunctionData('checkpoint');
 
@@ -156,7 +153,8 @@ describeForkTest('OptimismRootGaugeFactory', 'mainnet', 14850000, function () {
     // The amount of tokens minted should equal the weekly emissions rate times the relative weight of the gauge
     const weeklyRate = (await BALTokenAdmin.getInflationRate()).mul(WEEK);
 
-    const expectedEmissions = gaugeRelativeWeight.mul(weeklyRate).div(FP_SCALING_FACTOR);
+    // Note that instead of the weight, we use the cap (since we expect for the weight to be larger than the cap)
+    const expectedEmissions = weightCap.mul(weeklyRate).div(FP_SCALING_FACTOR);
     expectEqualWithError(actualEmissions, expectedEmissions, 0.001);
 
     // Tokens are minted for the gauge
@@ -198,12 +196,17 @@ describeForkTest('OptimismRootGaugeFactory', 'mainnet', 14850000, function () {
       )
     );
 
-    // The amount of tokens minted should equal the sum of the weekly emissions rate times the relative weight of the
-    // gauge (this assumes we're not crossing an emissions rate epoch so that the inflation remains constant).
+    // We require that they're all above the cap for simplicity - this lets us use the cap as each week's weight (and
+    // also tests cap behavior).
+    for (const relativeWeight of relativeWeights) {
+      expect(relativeWeight).to.be.gt(weightCap);
+    }
+
+    // The amount of tokens allocated to the gauge should equal the sum of the weekly emissions rate times the weight
+    // cap.
     const weeklyRate = (await BALTokenAdmin.getInflationRate()).mul(WEEK);
-    const expectedEmissions = relativeWeights
-      .map((weight) => weight.mul(weeklyRate).div(FP_SCALING_FACTOR))
-      .reduce((sum, value) => sum.add(value));
+    // Note that instead of the weight, we use the cap (since we expect for the weight to be larger than the cap)
+    const expectedEmissions = weightCap.mul(numberOfWeeks).mul(weeklyRate).div(FP_SCALING_FACTOR);
 
     const calldata = gauge.interface.encodeFunctionData('checkpoint');
     const tx = await authorizerAdaptor.connect(admin).performAction(gauge.address, calldata);
@@ -217,27 +220,29 @@ describeForkTest('OptimismRootGaugeFactory', 'mainnet', 14850000, function () {
     );
 
     // Tokens are minted for the gauge
-    expectTransferEvent(
+    const transferEvent = expectTransferEvent(
       await tx.wait(),
       {
         from: ZERO_ADDRESS,
         to: gauge.address,
-        value: expectedEmissions,
       },
       BAL
     );
+
+    expect(transferEvent.args.value).to.be.almostEqual(expectedEmissions);
 
     // And the gauge then deposits those in the predicate via the bridge mechanism
     const bridgeInterface = new ethers.utils.Interface([
       'event ERC20DepositInitiated(address indexed _l1Token, address indexed _l2Token, address indexed _from, address _to, uint256 _amount, bytes _data)',
     ]);
 
-    expectEvent.inIndirectReceipt(await tx.wait(), bridgeInterface, 'ERC20DepositInitiated', {
+    const depositEvent = expectEvent.inIndirectReceipt(await tx.wait(), bridgeInterface, 'ERC20DepositInitiated', {
       _l1Token: BAL,
       _l2Token: OptimismBAL,
       _from: gauge.address,
       _to: recipient.address,
-      _amount: expectedEmissions,
     });
+
+    expect(depositEvent.args._amount).to.be.almostEqual(expectedEmissions);
   });
 });
