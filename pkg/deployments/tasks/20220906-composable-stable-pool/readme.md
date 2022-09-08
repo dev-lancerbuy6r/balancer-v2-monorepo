@@ -1,4 +1,4 @@
-# 2022-08-17 - Composable Stable Pool
+# 2022-09-06 - Composable Stable Pool
 
 Deployment of `ComposableStablePoolFactory`, which allows creating Stable Pools that are suitable to be included in other Pools.
 
