@@ -52,9 +52,9 @@ contract TimelockAuthorizerMigrator {
      * @dev Reverts if _rolesData contains a role for an account which doesn't hold the same role on the old Authorizer.
      */
     constructor(
-        IVault _vault,
         address _root,
         IBasicAuthorizer _oldAuthorizer,
+        IAuthorizerAdaptorEntrypoint _authorizerAdaptorEntrypoint,
         RoleData[] memory _rolesData,
         RoleData[] memory _grantersData,
         RoleData[] memory _revokersData,
@@ -63,11 +63,15 @@ contract TimelockAuthorizerMigrator {
     ) {
         // At creation, the migrator will be the root of the TimelockAuthorizer.
         // Once the migration is complete, the root permission will be transferred to `_root`.
-        TimelockAuthorizer _newAuthorizer = new TimelockAuthorizer(address(this), _vault, CHANGE_ROOT_DELAY);
+        TimelockAuthorizer _newAuthorizer = new TimelockAuthorizer(
+            address(this),
+            _authorizerAdaptorEntrypoint,
+            CHANGE_ROOT_DELAY
+        );
         newAuthorizer = _newAuthorizer;
         oldAuthorizer = _oldAuthorizer;
         root = _root;
-        vault = _vault;
+        vault = _authorizerAdaptorEntrypoint.getVault();
 
         for (uint256 i = 0; i < _rolesData.length; i++) {
             RoleData memory roleData = _rolesData[i];
