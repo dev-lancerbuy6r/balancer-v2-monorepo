@@ -1,15 +1,11 @@
 import hre from 'hardhat';
 import { expect } from 'chai';
 import { BigNumber, Contract } from 'ethers';
-
 import { BigNumberish } from '@balancer-labs/v2-helpers/src/numbers';
-
 import { SignerWithAddress } from '@nomiclabs/hardhat-ethers/signers';
 import { WeightedPoolEncoder } from '@balancer-labs/balancer-js';
-
 import { MAX_UINT256 } from '@balancer-labs/v2-helpers/src/constants';
 import { defaultAbiCoder } from '@ethersproject/abi/lib/abi-coder';
-
 import { describeForkTest, impersonate, getForkedNetwork, Task, TaskMode } from '../../../src';
 
 describeForkTest('BatchRelayerLibrary', 'mainnet', 15485000, function () {
@@ -38,8 +34,9 @@ describeForkTest('BatchRelayerLibrary', 'mainnet', 15485000, function () {
   }
 
   before('run task', async () => {
-    task = new Task('20220916-batch-relayer-v4', TaskMode.TEST, getForkedNetwork(hre));
+    task = new Task('20230314-batch-relayer-v5', TaskMode.TEST, getForkedNetwork(hre));
     await task.run({ force: true });
+
     library = await task.deployedInstance('BatchRelayerLibrary');
     relayer = await task.instanceAt('BalancerRelayer', await library.getEntrypoint());
   });
