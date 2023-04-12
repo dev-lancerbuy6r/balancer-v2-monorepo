@@ -1,11 +1,11 @@
 import { bn } from '@balancer-labs/v2-helpers/src/numbers';
-import Task, { TaskMode } from '../../src/task';
-import { TaskRunOptions } from '../../src/types';
+import Task, { TaskMode } from '../../../src/task';
+import { TaskRunOptions } from '../../../src/types';
 import { GearboxLinearPoolDeployment } from './input';
 import { ZERO_ADDRESS } from '@balancer-labs/v2-helpers/src/constants';
 import * as expectEvent from '@balancer-labs/v2-helpers/src/test/expectEvent';
 import { ethers } from 'hardhat';
-import { getContractDeploymentTransactionHash, saveContractDeploymentTransactionHash } from '../../src';
+import { getContractDeploymentTransactionHash, saveContractDeploymentTransactionHash } from '../../../src';
 
 export default async (task: Task, { force, from }: TaskRunOptions = {}): Promise<void> => {
   const input = task.input() as GearboxLinearPoolDeployment;
@@ -27,8 +27,10 @@ export default async (task: Task, { force, from }: TaskRunOptions = {}): Promise
     // the contracts deployed here. The action IDs will be checked to be correct via a different mechanism.
 
     // GearboxLinearPools require a Gearbox (Diesel) Token
+    // Using MockGearboxVault from 20230409-gearbox-linear-pool-v2
     const mockGearboxVault = await task.deployAndVerify('MockGearboxVault', [input.WETH], from, force);
     const mockDieselTokenArgs = ['DO NOT USE - Mock Diesel Token', 'TEST', 18, mockGearboxVault.address];
+    // Using MockGearboxDieselToken from 20230409-gearbox-linear-pool-v2
     const mockDieselToken = await task.deployAndVerify('MockGearboxDieselToken', mockDieselTokenArgs, from, force);
 
     // The assetManager, pauseWindowDuration and bufferPeriodDuration will be filled in later, but we need to declare
