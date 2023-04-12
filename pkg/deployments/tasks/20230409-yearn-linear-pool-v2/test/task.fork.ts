@@ -1,5 +1,6 @@
 import hre from 'hardhat';
 import { expect } from 'chai';
+import { randomBytes } from 'ethers/lib/utils';
 import { BigNumber, Contract } from 'ethers';
 import { setCode } from '@nomicfoundation/hardhat-network-helpers';
 import * as expectEvent from '@balancer-labs/v2-helpers/src/test/expectEvent';
@@ -41,6 +42,9 @@ describeForkTest('YearnLinearPoolFactory', 'mainnet', 16610000, function () {
   const FINAL_UPPER_TARGET = fp(5e5);
 
   const PROTOCOL_ID = 3;
+  const TASK_NAME = '20230409-yearn-linear-pool-v2';
+  const VERSION = 2;
+  const SALT = randomBytes(32);
 
   enum AttackType {
     SET_TARGETS,
@@ -51,7 +55,7 @@ describeForkTest('YearnLinearPoolFactory', 'mainnet', 16610000, function () {
   let poolId: string;
 
   before('run task', async () => {
-    task = new Task('20230213-yearn-linear-pool', TaskMode.TEST, getForkedNetwork(hre));
+    task = new Task(TASK_NAME, TaskMode.TEST, getForkedNetwork(hre));
     await task.run({ force: true });
     factory = await task.deployedInstance('YearnLinearPoolFactory');
   });
@@ -138,7 +142,8 @@ describeForkTest('YearnLinearPoolFactory', 'mainnet', 16610000, function () {
         INITIAL_UPPER_TARGET,
         SWAP_FEE_PERCENTAGE,
         owner.address,
-        PROTOCOL_ID
+        PROTOCOL_ID,
+        SALT
       );
       const event = expectEvent.inReceipt(await tx.wait(), 'PoolCreated');
 
@@ -156,8 +161,8 @@ describeForkTest('YearnLinearPoolFactory', 'mainnet', 16610000, function () {
     it('check factory version', async () => {
       const expectedFactoryVersion = {
         name: 'YearnLinearPoolFactory',
-        version: 1,
-        deployment: '20230213-yearn-linear-pool',
+        version: VERSION,
+        deployment: TASK_NAME,
       };
 
       expect(await factory.version()).to.equal(JSON.stringify(expectedFactoryVersion));
@@ -166,8 +171,8 @@ describeForkTest('YearnLinearPoolFactory', 'mainnet', 16610000, function () {
     it('check pool version', async () => {
       const expectedPoolVersion = {
         name: 'YearnLinearPool',
-        version: 1,
-        deployment: '20230213-yearn-linear-pool',
+        version: VERSION,
+        deployment: TASK_NAME,
       };
 
       expect(await pool.version()).to.equal(JSON.stringify(expectedPoolVersion));
