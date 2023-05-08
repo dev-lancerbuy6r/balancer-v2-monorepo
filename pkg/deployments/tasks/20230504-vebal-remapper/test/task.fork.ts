@@ -14,9 +14,10 @@ import { impersonate } from '../../../src/signers';
 import { SignerWithAddress } from '@nomiclabs/hardhat-ethers/signers';
 import { deploy } from '@balancer-labs/v2-helpers/src/contract';
 
-describeForkTest('VotingEscrowRemapper', 'mainnet', 16971700, function () {
+describeForkTest('VotingEscrowRemapper', 'mainnet', 17182400, function () {
   let vault: Contract, authorizer: Contract;
   let veRemapper: Contract, veBAL: Contract, smartWalletChecker: Contract, omniVotingEscrow: Contract;
+  let omniVotingEscrowAdaptor: Contract;
   let admin: SignerWithAddress, other: SignerWithAddress, manager: SignerWithAddress;
   let local: SignerWithAddress, disallowedAccount: SignerWithAddress;
 
@@ -30,9 +31,10 @@ describeForkTest('VotingEscrowRemapper', 'mainnet', 16971700, function () {
   const otherRemoteAccount = randomAddress();
 
   before('run task', async () => {
-    task = new Task('20230403-vebal-remapper', TaskMode.TEST, getForkedNetwork(hre));
+    task = new Task('20230504-vebal-remapper', TaskMode.TEST, getForkedNetwork(hre));
     await task.run({ force: true });
     veRemapper = await task.deployedInstance('VotingEscrowRemapper');
+    omniVotingEscrowAdaptor = await task.deployedInstance('OmniVotingEscrowAdaptor');
   });
 
   before('setup accounts', async () => {
@@ -59,7 +61,9 @@ describeForkTest('VotingEscrowRemapper', 'mainnet', 16971700, function () {
     await authorizer
       .connect(govMultisig)
       .grantRole(await actionId(veRemapper, 'setNetworkRemappingManager'), admin.address);
-    await authorizer.connect(govMultisig).grantRole(await actionId(veRemapper, 'setOmniVotingEscrow'), admin.address);
+    await authorizer
+      .connect(govMultisig)
+      .grantRole(await actionId(omniVotingEscrowAdaptor, 'setOmniVotingEscrow'), admin.address);
     await authorizer
       .connect(govMultisig)
       .grantRole(await actionId(smartWalletChecker, 'allowlistAddress'), admin.address);
@@ -73,7 +77,7 @@ describeForkTest('VotingEscrowRemapper', 'mainnet', 16971700, function () {
   });
 
   before('set omni voting escrow', async () => {
-    await veRemapper.connect(admin).setOmniVotingEscrow(omniVotingEscrow.address);
+    await omniVotingEscrowAdaptor.connect(admin).setOmniVotingEscrow(omniVotingEscrow.address);
   });
 
   it('gets total supply', async () => {
