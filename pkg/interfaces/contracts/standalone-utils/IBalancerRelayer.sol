@@ -27,4 +27,6 @@ interface IBalancerRelayer {
     function getVault() external view returns (IVault);
 
     function multicall(bytes[] calldata data) external payable returns (bytes[] memory results);
+
+    function vaultActionsQueryMulticall(bytes[] calldata data) external returns (bytes[] memory results);
 }
